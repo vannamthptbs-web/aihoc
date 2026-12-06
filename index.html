@@ -122,6 +122,10 @@
       .msg.blocked{background:var(--coral-soft);border:1.5px solid var(--coral)}
       .msg.success{background:var(--teal-soft);border:1.5px solid var(--teal)}
       .msg .who-tag{display:block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;opacity:.75;margin-bottom:4px}
+      .msg code{background:var(--surface3);border:1px solid var(--line);border-radius:6px;padding:0 5px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+      .msg .ipa{font-weight:700;color:var(--teal-dark);letter-spacing:.01em}
+      .msg.me .ipa{color:inherit}
+      .msg sup,.msg sub,.formula sup,.formula sub,.quiz-q sup,.quiz-q sub,.opt sup,.opt sub,.feedback sup,.feedback sub{font-size:.72em}
       .msg.thinking{opacity:.85;font-style:italic}
       .msg.thinking .dots::after{content:"";animation:thinkdots 1.2s steps(4) infinite}
       @keyframes thinkdots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
@@ -912,12 +916,87 @@
       "Tiếng Anh":{ steps:["Câu này đang nói về ai / điều gì? Chủ ngữ là gì?","Bài học nào liên quan: thì của động từ, số ít – số nhiều, hay cấu trúc câu?","Thử viết câu trả lời của em trước, gia sư sẽ sửa từng lỗi nhỏ."], summary:"Cách nghĩ chung: tìm chủ ngữ → xác định thì / cấu trúc cần dùng → áp dụng quy tắc (ví dụ ngôi thứ ba số ít thêm -s/-es) → viết lại câu hoàn chỉnh và đọc lại kiểm tra." },
       "_default":{ steps:["Em tóm tắt lại câu hỏi bằng lời của mình: em đang cần tìm hiểu điều gì?","Em đã biết những gì liên quan đến chuyện này rồi? Kể ra 1–2 ý.","Thử nêu dự đoán / câu trả lời đầu tiên của em — gia sư sẽ cùng em kiểm tra nó."], summary:"Cách nghĩ chung: tóm tắt câu hỏi → huy động điều đã biết → đưa ra dự đoán → kiểm chứng bằng bài học / ví dụ → kết luận. Em viết thử kết luận của mình theo trình tự này rồi nộp lại nhé." }
     };
+    /* ===== TRÌNH BÀY CÔNG THỨC & MARKDOWN NHẸ =====
+       Mọi văn bản hiển thị (kể cả câu trả lời của AI) đều được THOÁT HTML TRƯỚC,
+       rồi mới áp dụng các phép biến đổi trình bày ở dưới — vì vậy không có đường
+       nào để nội dung chèn mã HTML/script vào trang. */
+    var SUP_MAP = {"0":"⁰","1":"¹","2":"²","3":"³","4":"⁴","5":"⁵","6":"⁶","7":"⁷","8":"⁸","9":"⁹","+":"⁺","-":"⁻","=":"⁼","(":"⁽",")":"⁾","a":"ᵃ","b":"ᵇ","c":"ᶜ","d":"ᵈ","e":"ᵉ","f":"ᶠ","g":"ᵍ","h":"ʰ","i":"ᶦ","j":"ʲ","k":"ᵏ","l":"ˡ","m":"ᵐ","n":"ⁿ","o":"ᵒ","p":"ᵖ","r":"ʳ","s":"ˢ","t":"ᵗ","u":"ᵘ","v":"ᵛ","w":"ʷ","x":"ˣ","y":"ʸ","z":"ᶻ","A":"ᴬ","B":"ᴮ","D":"ᴰ","E":"ᴱ","G":"ᴳ","H":"ᴴ","I":"ᴵ","J":"ᴶ","K":"ᴷ","L":"ᴸ","M":"ᴹ","N":"ᴺ","O":"ᴼ","P":"ᴾ","R":"ᴿ","T":"ᵀ","U":"ᵁ","V":"ⱽ","W":"ᵂ"};
+    var SUB_MAP = {"0":"₀","1":"₁","2":"₂","3":"₃","4":"₄","5":"₅","6":"₆","7":"₇","8":"₈","9":"₉","+":"₊","-":"₋","=":"₌","(":"₍",")":"₎","a":"ₐ","e":"ₑ","h":"ₕ","i":"ᵢ","j":"ⱼ","k":"ₖ","l":"ₗ","m":"ₘ","n":"ₙ","o":"ₒ","p":"ₚ","r":"ᵣ","s":"ₛ","t":"ₜ","u":"ᵤ","v":"ᵥ","x":"ₓ"};
+    function supText(s){ var out = ""; for (var i = 0; i < s.length; i++){ var c = SUP_MAP[s[i]]; if (c === undefined) return "<sup>" + s + "</sup>"; out += c; } return out; }
+    function subText(s){ var out = ""; for (var i = 0; i < s.length; i++){ var c = SUB_MAP[s[i]]; if (c === undefined) return "<sub>" + s + "</sub>"; out += c; } return out; }
+    function subDigits(ds){ var out = ""; for (var i = 0; i < ds.length; i++) out += SUB_MAP[ds[i]]; return out; }
+    var ELEMENTS = {}; "H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Cr Mn Fe Co Ni Cu Zn Br Kr Sr Ag Sn I Ba Pt Au Hg Pb".split(" ").forEach(function(e){ ELEMENTS[e] = 1; });
+    var DIATOMIC = {"H2":1,"O2":1,"N2":1,"F2":1,"Cl2":1,"Br2":1,"I2":1};
+    /* Đếm số "đơn vị nguyên tố" nếu chuỗi phân tích được trọn vẹn thành công thức hoá học, ngược lại trả 0 */
+    function parseFormula(w){
+      var i = 0, units = 0;
+      while (i < w.length){
+        var c = w[i];
+        if (c === "("){
+          var j = w.indexOf(")", i); if (j < 0) return 0;
+          var inner = parseFormula(w.slice(i + 1, j)); if (!inner) return 0;
+          units += inner; i = j + 1;
+        } else if (c >= "A" && c <= "Z"){
+          var two = w.substr(i, 2);
+          if (two.length === 2 && ELEMENTS[two]) i += 2; else if (ELEMENTS[c]) i += 1; else return 0;
+          units++;
+        } else return 0;
+        while (i < w.length && w[i] >= "0" && w[i] <= "9") i++;
+      }
+      return units;
+    }
+    /* Chỉ số dưới cho công thức hoá học thật (H2O, CO2, H2SO4, Ca(OH)2...) —
+       chuỗi không phân tích được thành nguyên tố (COVID19, B12, A2...) giữ nguyên */
+    function chemify(t){
+      return t.replace(/[A-Z][A-Za-z0-9()]*/g, function(w){
+        if (!/\d/.test(w)) return w;
+        var units = parseFormula(w);
+        if (!units || (units < 2 && !DIATOMIC[w])) return w;
+        return w.replace(/([A-Za-z)])(\d+)/g, function(m, p, ds){ return p + subDigits(ds); });
+      });
+    }
+    function escHtml(s){ return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+    function fmtRich(raw){
+      var t = escHtml(raw == null ? "" : raw);
+      /* --- LaTeX: phân số, căn bậc, lệnh ký hiệu --- */
+      t = t.replace(/\\d?frac\{([^{}]+)\}\{([^{}]+)\}/g, "$1/$2");
+      t = t.replace(/\\sqrt\[([^\]]+)\]\{([^{}]+)\}/g, function(m, n, x){ return supText(n) + "√" + (x.length > 1 ? "(" + x + ")" : x); });
+      t = t.replace(/\\sqrt\{([^{}]+)\}/g, function(m, x){ return x.length > 1 ? "√(" + x + ")" : "√" + x; });
+      t = t.replace(/\\sqrt\s?([0-9a-zA-Z])/g, "√$1");
+      t = t.replace(/\\[a-zA-Z]+\{([^{}]*)\}/g, "$1");
+      var SYM = {times:"×", div:"÷", cdot:"·", pm:"±", le:"≤", ge:"≥", ne:"≠", neq:"≠", approx:"≈", pi:"π", infty:"∞", rightarrow:"→", leftarrow:"←", leftrightarrow:"↔", alpha:"α", beta:"β", gamma:"γ", theta:"θ", lambda:"λ", Delta:"Δ", Omega:"Ω", degree:"°", circ:"°", ldots:"…", dots:"…", percent:"%"};
+      t = t.replace(/\\([a-zA-Z]+)/g, function(m, name){ return (name in SYM) ? SYM[name] : ""; });
+      t = t.replace(/\$/g, "");
+      t = t.replace(/\\/g, "");
+      /* --- Công thức hoá học: chỉ số dưới --- */
+      t = chemify(t);
+      /* --- Đơn vị vật lí: m/s2 -> m/s² --- */
+      t = t.replace(/\/s(\d)\b/g, function(m, d){ return "/s" + SUP_MAP[d]; });
+      /* --- Số mũ: ^2, ^n, ^{...}, ^(...) --- */
+      t = t.replace(/\^\{([^{}]+)\}/g, function(m, x){ return supText(x); });
+      t = t.replace(/\^\(([^()]*)\)/g, function(m, x){ return supText(x); });
+      t = t.replace(/\^(\d+)/g, function(m, x){ return supText(x); });
+      t = t.replace(/\^([a-zA-Z])/g, function(m, x){ return supText(x); });
+      /* --- Chỉ số dưới kiểu LaTeX: _2, _{...}, _n --- */
+      t = t.replace(/_\{([^{}]+)\}/g, function(m, x){ return subText(x); });
+      t = t.replace(/_(\d+)/g, function(m, x){ return subText(x); });
+      t = t.replace(/_([a-zA-Z])/g, function(m, x){ return subText(x); });
+      /* --- Markdown nhẹ: **đậm**, *nghiêng*, `mã` --- */
+      t = t.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+      t = t.replace(/`([^`]+)`/g, "<code>$1</code>");
+      t = t.replace(/\*(\S(?:[^*\n]*?\S)?)\*/g, "<em>$1</em>");
+      /* --- Phiên âm IPA /.../ : tô rõ để học sinh đọc đúng --- */
+      t = t.replace(/\/([^\s\/<>]*[æəɪʊɛɔɑɒʌɜθðʃʒŋ][^\s\/<>]*)\//g, "<span class=\"ipa\">/$1/</span>");
+      return t;
+    }
     function addMsg(text, cls, tag){
       var log = $("chatLog");
       var d = document.createElement("div");
       d.className = "msg " + cls;
       if (tag){ var s = document.createElement("span"); s.className = "who-tag"; s.textContent = tag; d.appendChild(s); }
-      d.appendChild(document.createTextNode(text));
+      var body = document.createElement("span");
+      body.innerHTML = fmtRich(text);
+      d.appendChild(body);
       log.appendChild(d); log.scrollTop = log.scrollHeight;
       return d;
     }
@@ -1232,11 +1311,11 @@
       $("quizScore").textContent = "Câu " + (quiz.idx + 1) + " / " + quiz.items.length + " · Đúng " + quiz.right;
       $("quizMeta").textContent = state.subject + " · Lớp " + state.grade + (accuracy() !== null && accuracy() >= 80 ? " · Độ khó đang tăng vì em làm tốt" : "");
       $("quizTopic").textContent = "Chủ đề: " + it.topic;
-      $("quizQ").textContent = it.q;
+      $("quizQ").innerHTML = fmtRich(it.q);
       var box = $("quizOpts"); box.innerHTML = "";
       it.options.forEach(function(op, i){
         var b = document.createElement("button");
-        b.className = "opt"; b.type = "button"; b.textContent = String.fromCharCode(65 + i) + ". " + op;
+        b.className = "opt"; b.type = "button"; b.innerHTML = String.fromCharCode(65 + i) + ". " + fmtRich(op);
         b.addEventListener("click", function(){ answerQuiz(i, b); });
         box.appendChild(b);
       });
@@ -1253,7 +1332,7 @@
       if (ok) quiz.right++; else btn.classList.add("wrong");
       var fb = $("quizFeedback");
       fb.className = "feedback show " + (ok ? "ok" : "no");
-      fb.textContent = (ok ? "Đúng rồi! " : "Chưa đúng — đáp án là " + String.fromCharCode(65 + it.answer) + ". ") + it.explain;
+      fb.innerHTML = fmtRich((ok ? "Đúng rồi! " : "Chưa đúng — đáp án là " + String.fromCharCode(65 + it.answer) + ". ") + it.explain);
       recordTopic(it.topic, ok);
       $("quizScore").textContent = "Câu " + (quiz.idx + 1) + " / " + quiz.items.length + " · Đúng " + quiz.right;
       $("nextQuizBtn").hidden = false;
@@ -1301,7 +1380,7 @@
         var h = document.createElement("h3"); h.textContent = t[0]; d.appendChild(h);
         var p = document.createElement("p"); p.textContent = t[1]; d.appendChild(p);
         (t[2] || []).forEach(function(f){
-          var fd = document.createElement("div"); fd.className = "formula"; fd.textContent = f; d.appendChild(fd);
+          var fd = document.createElement("div"); fd.className = "formula"; fd.innerHTML = fmtRich(f); d.appendChild(fd);
         });
         grid.appendChild(d);
       });
