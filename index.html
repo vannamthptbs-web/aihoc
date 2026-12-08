@@ -151,6 +151,7 @@
       .fig-arrow{fill:var(--amber)}
       .fig-arrow.sub{fill:var(--coral)}
       .fig-num{fill:var(--muted);font-size:12.5px;font-weight:700;text-anchor:middle}
+      .fig-num.q{fill:var(--teal-dark);font-size:17px;font-weight:800}
       .fig-fill{fill:var(--amber-soft);stroke:var(--teal);stroke-width:2.5}
       .fig-dim{fill:var(--teal-dark);font-size:14px;font-weight:700;text-anchor:middle}
       .fig-part{fill:var(--surface);stroke:var(--teal);stroke-width:2}
@@ -1382,7 +1383,8 @@
       for (v = lo; v <= hi; v++){
         var cls = "fig-dot" + (v === start ? " start" : (v === end ? " end" : ""));
         s += '<circle cx="' + X(v) + '" cy="' + baseY + '" r="' + (v === start || v === end ? 8 : 5.5) + '" class="' + cls + '"/>';
-        s += '<text x="' + X(v) + '" y="' + (baseY + 23) + '" class="fig-num">' + v + '</text>';
+        /* Điểm cuối KHÔNG ghi đáp án: chỉ ghi dấu "?" để học sinh tự đếm các bước nhảy mà tìm ra. */
+        s += '<text x="' + X(v) + '" y="' + (baseY + 23) + '" class="fig-num' + (v === end ? ' q' : '') + '">' + (v === end ? "?" : v) + '</text>';
       }
       return s + "</svg>";
     }
@@ -1451,13 +1453,13 @@
     }
     function buildFigure(spec){
       if (!spec) return null;
-      var svg = "", cap = "", i, seq;
+      var svg = "", cap = "", i;
       if (spec.type === "dem"){
-        svg = svgDem(spec); seq = [];
-        for (i = 1; i <= spec.b; i++) seq.push(spec.op === "+" ? spec.a + i : spec.a - i);
+        svg = svgDem(spec);
+        /* Chú thích KHÔNG liệt kê dãy số tới đáp án — chỉ nhắc cách đếm để học sinh tự tìm điểm cuối "?". */
         cap = spec.op === "+"
-          ? "Đếm thêm: giữ " + spec.a + " trong đầu, đếm tiếp " + seq.join(", ") + "."
-          : "Đếm lùi từ " + spec.a + ": " + seq.join(", ") + ".";
+          ? "Đếm thêm: giữ số " + spec.a + " trong đầu, rồi đếm tiếp từng bước nhảy — điểm cuối ghi dấu ? chính là đáp án em cần tìm."
+          : "Đếm lùi: giữ số " + spec.a + " trong đầu, rồi đếm lùi từng bước nhảy — điểm cuối ghi dấu ? chính là đáp án em cần tìm.";
       }
       else if (spec.type === "rect"){ svg = svgRect(spec); cap = "Hình chữ nhật — chiều dài " + fmt(spec.a) + ", chiều rộng " + fmt(spec.b) + "."; }
       else if (spec.type === "square"){ svg = svgSquare(spec); cap = "Hình vuông — cạnh " + fmt(spec.a) + ", cả bốn cạnh bằng nhau."; }
