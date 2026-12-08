@@ -190,6 +190,61 @@
       .empty{color:var(--muted);font-size:14.5px;background:var(--surface2);border-radius:var(--r-md);padding:14px}
       .danger{background:var(--surface);color:var(--bad);border:2px solid var(--bad)}
       footer{margin-top:40px;border-top:2px solid var(--line);padding-top:18px;color:var(--muted);font-size:14px}
+      /* ---------- ADMIN ---------- */
+      .admin-link-row{margin-top:14px;text-align:right}
+      .admin-link{background:none;border:none;color:var(--muted);font-size:13px;text-decoration:underline;text-underline-offset:3px;padding:8px 4px;min-height:36px;opacity:.75}
+      .admin-link:hover{color:var(--teal);opacity:1}
+      .admin{background:var(--surface);border:2px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:20px;margin-top:22px}
+      .admin-head{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:6px}
+      .admin-head h2{font-size:20px}
+      .admin .hintline{font-size:13.5px;color:var(--muted);margin:0 0 12px}
+      .admin-login{max-width:420px}
+      .admin-login label{font-weight:600;font-size:14.5px;display:block;margin-bottom:6px}
+      .admin-login input{width:100%;border:2px solid var(--line);border-radius:var(--r-sm);padding:10px 12px;background:var(--surface)}
+      .admin-msg{margin-top:12px;padding:12px 14px;border-radius:var(--r-md);font-size:14.5px;display:none}
+      .admin-msg.show{display:block}
+      .admin-msg.ok{background:var(--teal-soft);border:1.5px solid var(--teal)}
+      .admin-msg.err{background:var(--coral-soft);border:1.5px solid var(--coral)}
+      .admin-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+      .admin-tab{border:2px solid var(--line);background:var(--surface);border-radius:999px;padding:9px 18px;font-weight:700;min-height:44px}
+      .admin-tab[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+      @media (prefers-color-scheme: dark){.admin-tab[aria-pressed="true"]{color:#0C1F19}}
+      .admin-login{max-width:480px}
+      .admin-login .fld{margin-bottom:12px}
+      .admin-login .fld-hint{font-size:13px;color:var(--muted);margin-top:5px}
+      .admin-stats{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+      .admin-stat{background:var(--surface3);border-radius:var(--r-md);padding:10px 16px;min-width:110px}
+      .admin-stat b{font-family:"Baloo 2",sans-serif;font-size:22px;display:block;line-height:1.2}
+      .admin-stat span{font-size:12.5px;color:var(--muted)}
+      .admin-toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:14px}
+      .admin-toolbar .fld{flex:1;min-width:180px}
+      .admin-toolbar label{font-weight:600;font-size:13.5px;display:block;margin-bottom:5px}
+      .admin-toolbar input,.admin-toolbar select{width:100%;border:2px solid var(--line);border-radius:var(--r-sm);padding:10px 12px;background:var(--surface);min-height:46px}
+      .admin-table-wrap{overflow-x:auto;border:2px solid var(--line);border-radius:var(--r-md)}
+      table.admin-table{width:100%;border-collapse:collapse;font-size:14px;min-width:860px}
+      .admin-table th,.admin-table td{padding:10px 12px;text-align:left;border-bottom:1.5px solid var(--line);vertical-align:top}
+      .admin-table th{background:var(--surface2);font-size:13px;white-space:nowrap}
+      .admin-table tr:last-child td{border-bottom:none}
+      .admin-table .num{white-space:nowrap}
+      .btn.danger-outline{background:var(--surface);color:var(--bad);border:2px solid var(--bad)}
+      .btn.danger-outline:hover{background:var(--coral-soft)}
+      @media (max-width:760px){
+        .admin-table-wrap{overflow-x:visible;border:none}
+        table.admin-table{min-width:0}
+        .admin-table thead{display:none}
+        .admin-table,.admin-table tbody,.admin-table tr,.admin-table td{display:block;width:100%}
+        .admin-table tr{border:2px solid var(--line);border-radius:var(--r-md);margin-bottom:12px;background:var(--surface);padding:6px 4px}
+        .admin-table td{border-bottom:1.5px dashed var(--line);display:flex;justify-content:space-between;gap:14px}
+        .admin-table tr td:last-child{border-bottom:none}
+        .admin-table td::before{content:attr(data-label);font-weight:700;font-size:12.5px;color:var(--muted);flex:none;padding-top:2px}
+        .admin-table td .cellval{text-align:right}
+      }
+      /* hộp xác nhận xóa */
+      .modal-overlay{position:fixed;inset:0;background:rgba(20,26,18,.55);display:none;align-items:center;justify-content:center;z-index:60;padding:16px}
+      .modal-overlay.show{display:flex}
+      .modal-box{background:var(--surface);color:var(--ink);border-radius:var(--r-lg);border:2px solid var(--bad);max-width:440px;width:100%;padding:22px;box-shadow:var(--shadow)}
+      .modal-box h3{font-size:18px;margin-bottom:8px}
+      .modal-box p{font-size:15px;margin:0 0 16px}
       #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);background:var(--ink);color:var(--bg);padding:13px 22px;border-radius:999px;font-weight:600;font-size:15px;box-shadow:var(--shadow);transition:transform .3s;z-index:50;max-width:92vw;text-align:center}
       #toast.show{transform:translateX(-50%) translateY(0)}
       @media (max-width:920px){
@@ -499,7 +554,105 @@
 
       <footer>
         <p><strong>Dành cho phụ huynh &amp; thầy cô:</strong> đáp án đầy đủ chỉ xuất hiện sau khi học sinh đã tự thử làm (hoặc sai 2 lần / chủ động xin xem). Nội dung ngoài chương trình lớp 1–9 đang chọn sẽ không được giải, mà được chuyển về bài cùng dạng trong chương trình.</p>
+        <p class="admin-link-row"><button class="admin-link" id="adminOpenBtn" type="button">Quản trị</button></p>
       </footer>
+
+      <!-- CỔNG QUẢN TRỊ (chỉ chủ web — mở bằng link Quản trị ở chân trang) -->
+      <section class="admin" id="adminSection" aria-labelledby="adminTitle" hidden>
+        <div class="admin-head">
+          <h2 id="adminTitle">Cổng quản trị</h2>
+          <button class="btn secondary small" id="adminCloseBtn" type="button">Ẩn cổng quản trị</button>
+        </div>
+
+        <div id="adminLoginView">
+          <p class="hintline">Khu vực dành cho chủ web. Tài khoản quản trị đăng ký ngay tại đây, nhưng chỉ vào được cổng quản trị sau khi đã được chủ web kích hoạt quyền admin. Mật khẩu không được lưu lại trên trình duyệt — phiên quản trị chỉ giữ trong thẻ trình duyệt này.</p>
+          <div class="admin-tabs" role="group" aria-label="Chọn đăng ký hoặc đăng nhập quản trị">
+            <button class="admin-tab" id="adminTabLogin" aria-pressed="true" type="button">Đăng nhập admin</button>
+            <button class="admin-tab" id="adminTabRegister" aria-pressed="false" type="button">Đăng ký admin</button>
+          </div>
+
+          <form class="admin-login" id="adminLoginForm" autocomplete="off">
+            <div class="fld">
+              <label for="adminLoginUsername">Tên đăng nhập admin</label>
+              <input type="text" id="adminLoginUsername" placeholder="Tên đăng nhập đã đăng ký &amp; được kích hoạt" autocomplete="username" />
+            </div>
+            <div class="fld">
+              <label for="adminLoginPassword">Mật khẩu</label>
+              <input type="password" id="adminLoginPassword" placeholder="Mật khẩu của tài khoản admin" autocomplete="current-password" />
+            </div>
+            <div class="btn-row" style="margin-top:12px">
+              <button class="btn" id="adminLoginBtn" type="submit">Đăng nhập quản trị</button>
+            </div>
+          </form>
+
+          <form class="admin-login" id="adminRegisterForm" autocomplete="off" hidden>
+            <div class="fld">
+              <label for="adminRegUsername">Tên đăng nhập admin *</label>
+              <input type="text" id="adminRegUsername" placeholder="Ví dụ: admin_nam" autocomplete="username" />
+              <div class="fld-hint">3–30 ký tự, chỉ chữ thường không dấu, số và dấu gạch dưới (_).</div>
+            </div>
+            <div class="fld">
+              <label for="adminRegName">Họ tên *</label>
+              <input type="text" id="adminRegName" placeholder="Họ tên của người quản trị" autocomplete="name" />
+            </div>
+            <div class="fld">
+              <label for="adminRegPassword">Mật khẩu *</label>
+              <input type="password" id="adminRegPassword" placeholder="Ít nhất 6 ký tự" autocomplete="new-password" />
+            </div>
+            <div class="fld">
+              <label for="adminRegPassword2">Nhập lại mật khẩu *</label>
+              <input type="password" id="adminRegPassword2" placeholder="Nhập lại mật khẩu" autocomplete="new-password" />
+            </div>
+            <div class="btn-row" style="margin-top:12px">
+              <button class="btn" id="adminRegisterBtn" type="submit">Đăng ký tài khoản admin</button>
+            </div>
+          </form>
+
+          <div class="admin-msg" id="adminLoginMsg" role="status"></div>
+        </div>
+
+        <div id="adminDashView" hidden>
+          <div class="admin-stats" id="adminStats"></div>
+          <div class="admin-toolbar">
+            <div class="fld">
+              <label for="adminSearch">Tìm kiếm học sinh</label>
+              <input type="text" id="adminSearch" placeholder="Tìm theo tên đăng nhập, họ tên hoặc trường…" />
+            </div>
+            <div class="fld" style="flex:0 1 180px;min-width:150px">
+              <label for="adminGradeFilter">Lọc theo lớp</label>
+              <select id="adminGradeFilter"><option value="">Tất cả lớp</option></select>
+            </div>
+            <button class="btn secondary" id="adminRefreshBtn" type="button">Làm mới</button>
+            <button class="btn danger-outline" id="adminLogoutBtn" type="button">Đăng xuất quản trị</button>
+          </div>
+          <div class="admin-msg" id="adminDashMsg" role="status"></div>
+          <div class="admin-table-wrap" id="adminTableWrap">
+            <table class="admin-table" aria-label="Danh sách tài khoản học sinh">
+              <thead>
+                <tr>
+                  <th>Tên đăng nhập</th><th>Họ tên</th><th>Lớp</th><th>Trường</th>
+                  <th>XP</th><th>Chuỗi ngày</th><th>Đúng / Tổng</th><th>Lịch sử</th>
+                  <th>Ngày tạo</th><th>Đăng nhập gần nhất</th><th></th>
+                </tr>
+              </thead>
+              <tbody id="adminTbody"></tbody>
+            </table>
+          </div>
+          <div class="empty" id="adminEmpty" hidden>Không có học sinh nào khớp với tìm kiếm / bộ lọc hiện tại.</div>
+        </div>
+      </section>
+    </div>
+
+    <!-- HỘP XÁC NHẬN XÓA TÀI KHOẢN -->
+    <div class="modal-overlay" id="adminDeleteModal" role="dialog" aria-modal="true" aria-labelledby="adminDeleteTitle">
+      <div class="modal-box">
+        <h3 id="adminDeleteTitle">Xóa tài khoản học sinh?</h3>
+        <p id="adminDeleteText"></p>
+        <div class="btn-row">
+          <button class="btn secondary" id="adminDeleteCancel" type="button">Hủy, giữ lại</button>
+          <button class="btn danger" id="adminDeleteConfirm" type="button">Xóa tài khoản này</button>
+        </div>
+      </div>
     </div>
     <div id="toast" role="status" aria-live="polite"></div>
     <script>
@@ -1692,6 +1845,312 @@
     setLadder(1, "Chưa có bài nào. Hỏi một câu để bắt đầu leo nấc nhé.");
     welcomeMsg();
     initAuth();
+    /* ================= CỔNG QUẢN TRỊ =================
+       - Đăng ký admin: tạo tài khoản Supabase Auth (tên đăng nhập -> email nội bộ
+         @aihoc.local) với metadata role_request:"admin". Tài khoản chỉ vào được
+         cổng sau khi chủ web kích hoạt quyền admin ở phía máy chủ.
+       - Đăng nhập admin: POST /api/admin {action:"login", username, password}
+         -> {token, expires}. Token CHỈ lưu trong sessionStorage (mất khi đóng
+         thẻ trình duyệt); mật khẩu không bao giờ được lưu.
+       - list / delete: POST /api/admin kèm header Authorization: Bearer <token>. */
+    var ADMIN_TOKEN_KEY = "studyai_admin_token";
+    var ADMIN_EXPIRES_KEY = "studyai_admin_expires";
+    var adminStudents = [];
+    var adminPendingDelete = null; /* {id, username} */
+
+    function adminToken(){
+      var t = null, exp = null;
+      try { t = sessionStorage.getItem(ADMIN_TOKEN_KEY); exp = sessionStorage.getItem(ADMIN_EXPIRES_KEY); } catch(e){}
+      if (!t) return null;
+      if (exp){
+        var ms = Number(exp);
+        if (!ms || isNaN(ms)) ms = Date.parse(exp);
+        if (ms && !isNaN(ms) && Date.now() > ms){ adminClearToken(); return null; }
+      }
+      return t;
+    }
+    function adminStoreToken(token, expires){
+      try {
+        sessionStorage.setItem(ADMIN_TOKEN_KEY, token);
+        if (expires !== undefined && expires !== null && expires !== ""){
+          var ms = Number(expires);
+          if (!isNaN(ms) && ms > 0 && ms < 1e12) ms = ms * 1000; /* expires dạng giây */
+          if (isNaN(ms)) ms = Date.parse(expires);
+          if (ms && !isNaN(ms)) sessionStorage.setItem(ADMIN_EXPIRES_KEY, String(ms));
+          else sessionStorage.removeItem(ADMIN_EXPIRES_KEY);
+        } else sessionStorage.removeItem(ADMIN_EXPIRES_KEY);
+      } catch(e){}
+    }
+    function adminClearToken(){
+      try { sessionStorage.removeItem(ADMIN_TOKEN_KEY); sessionStorage.removeItem(ADMIN_EXPIRES_KEY); } catch(e){}
+    }
+    function setAdminMsg(elId, text, ok){
+      var m = $(elId); if (!m) return;
+      if (!text){ m.className = "admin-msg"; m.textContent = ""; return; }
+      m.className = "admin-msg show " + (ok ? "ok" : "err"); m.textContent = text;
+    }
+    function adminApi(body, withAuth){
+      var headers = { "Content-Type": "application/json" };
+      if (withAuth){
+        var t = adminToken();
+        if (t) headers["Authorization"] = "Bearer " + t;
+      }
+      return fetch("/api/admin", { method: "POST", headers: headers, body: JSON.stringify(body) })
+        .then(function(r){
+          return r.json().then(function(data){ return { status: r.status, data: data || {} }; })
+            .catch(function(){ return { status: r.status, data: {} }; });
+        });
+    }
+    function adminShowLogin(msg, ok){
+      $("adminDashView").hidden = true;
+      $("adminLoginView").hidden = false;
+      if (msg !== undefined) setAdminMsg("adminLoginMsg", msg, !!ok);
+    }
+    function adminShowDash(){
+      $("adminLoginView").hidden = true;
+      $("adminDashView").hidden = false;
+      setAdminMsg("adminDashMsg", "", true);
+    }
+    function adminSessionExpired(serverMsg){
+      adminClearToken();
+      adminShowLogin(serverMsg || "Phiên quản trị đã hết hạn hoặc không còn hợp lệ. Anh đăng nhập lại nhé.", false);
+    }
+    function adminFmtDate(v){
+      if (!v) return "—";
+      var d = new Date(v);
+      if (isNaN(d.getTime())) return String(v);
+      return d.toLocaleDateString("vi-VN") + " " + d.toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" });
+    }
+    function adminNorm(s){
+      return String(s == null ? "" : s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d");
+    }
+    function adminGradeCounts(list){
+      var counts = {};
+      list.forEach(function(s){ var g = (s.grade === null || s.grade === undefined || s.grade === "") ? "?" : String(s.grade); counts[g] = (counts[g] || 0) + 1; });
+      return counts;
+    }
+    function adminRenderStats(stats){
+      var box = $("adminStats"); box.innerHTML = "";
+      var total = (stats && typeof stats.total === "number") ? stats.total : adminStudents.length;
+      function statCard(b, label){
+        var d = document.createElement("div"); d.className = "admin-stat";
+        var bb = document.createElement("b"); bb.textContent = b;
+        var sp = document.createElement("span"); sp.textContent = label;
+        d.appendChild(bb); d.appendChild(sp); return d;
+      }
+      box.appendChild(statCard(String(total), "Tổng số học sinh"));
+      var byGrade = {};
+      if (stats && stats.byGrade){
+        if (Array.isArray(stats.byGrade)){
+          stats.byGrade.forEach(function(it){ if (it && typeof it === "object") byGrade[String(it.grade)] = it.count; });
+        } else if (typeof stats.byGrade === "object") byGrade = stats.byGrade;
+      }
+      if (!Object.keys(byGrade).length) byGrade = adminGradeCounts(adminStudents);
+      Object.keys(byGrade).sort(function(a, b){ return (parseInt(a, 10) || 99) - (parseInt(b, 10) || 99); }).forEach(function(g){
+        box.appendChild(statCard(String(byGrade[g]), g === "?" ? "Chưa rõ lớp" : "Lớp " + g));
+      });
+      /* Bộ lọc theo lớp: dựng từ chính dữ liệu đang có */
+      var sel = $("adminGradeFilter");
+      var cur = sel.value;
+      var grades = {};
+      adminStudents.forEach(function(s){ if (s.grade !== null && s.grade !== undefined && s.grade !== "") grades[String(s.grade)] = 1; });
+      Object.keys(byGrade).forEach(function(g){ if (g !== "?") grades[g] = 1; });
+      sel.innerHTML = "";
+      var all = document.createElement("option"); all.value = ""; all.textContent = "Tất cả lớp"; sel.appendChild(all);
+      Object.keys(grades).sort(function(a, b){ return (parseInt(a, 10) || 99) - (parseInt(b, 10) || 99); }).forEach(function(g){
+        var o = document.createElement("option"); o.value = g; o.textContent = "Lớp " + g; sel.appendChild(o);
+      });
+      if (cur && grades[cur]) sel.value = cur;
+    }
+    function adminRenderTable(){
+      var q = adminNorm($("adminSearch").value);
+      var gf = $("adminGradeFilter").value;
+      var tbody = $("adminTbody"); tbody.innerHTML = "";
+      var shown = 0;
+      adminStudents.forEach(function(s){
+        if (gf && String(s.grade) !== gf) return;
+        if (q){
+          var hay = adminNorm((s.username || "") + " " + (s.name || "") + " " + (s.school || ""));
+          if (hay.indexOf(q) < 0) return;
+        }
+        shown++;
+        var tr = document.createElement("tr");
+        function cell(label, val, cls){
+          var td = document.createElement("td");
+          td.setAttribute("data-label", label);
+          if (cls) td.className = cls;
+          var sp = document.createElement("span"); sp.className = "cellval"; sp.textContent = val;
+          td.appendChild(sp); return td;
+        }
+        tr.appendChild(cell("Tên đăng nhập", s.username || "—"));
+        tr.appendChild(cell("Họ tên", s.name || "—"));
+        tr.appendChild(cell("Lớp", (s.grade === null || s.grade === undefined || s.grade === "") ? "—" : "Lớp " + s.grade));
+        tr.appendChild(cell("Trường", s.school || "—"));
+        tr.appendChild(cell("XP", String(s.xp == null ? 0 : s.xp) + " XP", "num"));
+        tr.appendChild(cell("Chuỗi ngày", String(s.streak == null ? 0 : s.streak) + " ngày", "num"));
+        tr.appendChild(cell("Đúng / Tổng", String(s.correct == null ? 0 : s.correct) + " / " + String(s.total == null ? 0 : s.total), "num"));
+        tr.appendChild(cell("Lịch sử", String(s.historyCount == null ? 0 : s.historyCount) + " mục", "num"));
+        tr.appendChild(cell("Ngày tạo", adminFmtDate(s.createdAt), "num"));
+        tr.appendChild(cell("Đăng nhập gần nhất", adminFmtDate(s.lastSignInAt), "num"));
+        var tdAct = document.createElement("td");
+        tdAct.setAttribute("data-label", "");
+        var del = document.createElement("button");
+        del.type = "button"; del.className = "btn danger-outline small"; del.textContent = "Xóa";
+        del.setAttribute("data-admin-delete", String(s.id));
+        del.setAttribute("data-admin-username", String(s.username || ""));
+        tdAct.appendChild(del);
+        tr.appendChild(tdAct);
+        tbody.appendChild(tr);
+      });
+      $("adminEmpty").hidden = shown > 0;
+      $("adminTableWrap").style.display = shown > 0 ? "" : "none";
+    }
+    function adminLoadList(){
+      if (!adminToken()){ adminShowLogin(); return; }
+      setAdminMsg("adminDashMsg", "Đang tải danh sách học sinh…", true);
+      adminApi({ action: "list" }, true).then(function(res){
+        if (res.status === 401 || res.status === 403){ adminSessionExpired(res.data.message); return; }
+        if (!res.data || !Array.isArray(res.data.students)){
+          setAdminMsg("adminDashMsg", (res.data && res.data.message) ? res.data.message : "Máy chủ quản trị chưa trả về danh sách học sinh.", false);
+          return;
+        }
+        adminStudents = res.data.students;
+        setAdminMsg("adminDashMsg", "", true);
+        adminRenderStats(res.data.stats);
+        adminRenderTable();
+      }).catch(function(){
+        setAdminMsg("adminDashMsg", "Không gọi được máy chủ quản trị (/api/admin). Anh kiểm tra mạng rồi bấm Làm mới.", false);
+      });
+    }
+    function adminEnterDash(){
+      adminShowDash();
+      adminLoadList();
+    }
+    /* --- Mở / đóng cổng --- */
+    $("adminOpenBtn").addEventListener("click", function(){
+      var sec = $("adminSection");
+      sec.hidden = false;
+      if (adminToken()) adminEnterDash(); else adminShowLogin();
+      sec.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    $("adminCloseBtn").addEventListener("click", function(){ $("adminSection").hidden = true; });
+    /* --- Tab Đăng nhập / Đăng ký admin --- */
+    function setAdminTab(login){
+      $("adminTabLogin").setAttribute("aria-pressed", String(login));
+      $("adminTabRegister").setAttribute("aria-pressed", String(!login));
+      $("adminLoginForm").hidden = !login;
+      $("adminRegisterForm").hidden = login;
+      setAdminMsg("adminLoginMsg", "", true);
+    }
+    $("adminTabLogin").addEventListener("click", function(){ setAdminTab(true); });
+    $("adminTabRegister").addEventListener("click", function(){ setAdminTab(false); });
+    /* --- Đăng ký admin (Supabase Auth, chờ chủ web kích hoạt) --- */
+    $("adminRegisterForm").addEventListener("submit", function(e){
+      e.preventDefault();
+      if (!sb){ setAdminMsg("adminLoginMsg", "Chưa kết nối được tới máy chủ tài khoản (Supabase). Anh kiểm tra mạng rồi tải lại trang.", false); return; }
+      var u = $("adminRegUsername").value.trim().toLowerCase();
+      var nm = $("adminRegName").value.trim();
+      var pw = $("adminRegPassword").value, pw2 = $("adminRegPassword2").value;
+      if (!validUsername(u)){ setAdminMsg("adminLoginMsg", "Tên đăng nhập chưa hợp lệ: cần 3–30 ký tự, chỉ chữ thường không dấu, số và dấu _ — ví dụ admin_nam.", false); return; }
+      if (!nm){ setAdminMsg("adminLoginMsg", "Anh điền họ tên của người quản trị nhé.", false); return; }
+      if (!pw || pw.length < 6){ setAdminMsg("adminLoginMsg", "Mật khẩu cần ít nhất 6 ký tự.", false); return; }
+      if (pw !== pw2){ setAdminMsg("adminLoginMsg", "Hai ô mật khẩu chưa giống nhau. Anh nhập lại nhé.", false); return; }
+      var btn = $("adminRegisterBtn"); btn.disabled = true; btn.textContent = "Đang đăng ký…"; setAdminMsg("adminLoginMsg", "", true);
+      sb.auth.signUp({ email: usernameToEmail(u), password: pw, options: { data: { username: u, display_name: nm, role_request: "admin" } } }).then(function(res){
+        btn.disabled = false; btn.textContent = "Đăng ký tài khoản admin";
+        if (res.error){ setAdminMsg("adminLoginMsg", friendlyAuthError(res.error), false); return; }
+        $("adminRegPassword").value = ""; $("adminRegPassword2").value = "";
+        /* Đăng ký Supabase có thể tự tạo phiên đăng nhập học sinh — đăng xuất phiên
+           đó ngay: tài khoản admin chỉ vào cổng bằng token từ /api/admin sau khi
+           được kích hoạt, không dùng phiên học sinh. */
+        var done = function(){
+          setAdminTab(true);
+          $("adminLoginUsername").value = u;
+          setAdminMsg("adminLoginMsg", "Đã đăng ký tài khoản admin “" + u + "”. Tài khoản này cần được chủ web kích hoạt quyền admin mới đăng nhập vào cổng quản trị được — nếu đăng nhập ngay bây giờ, máy chủ sẽ báo tài khoản chưa được kích hoạt.", true);
+          toast("Đã đăng ký tài khoản admin “" + u + "” — chờ chủ web kích hoạt.");
+        };
+        if (res.data && res.data.session){ sb.auth.signOut().then(done).catch(done); } else done();
+      }).catch(function(err){
+        btn.disabled = false; btn.textContent = "Đăng ký tài khoản admin";
+        setAdminMsg("adminLoginMsg", friendlyAuthError(err), false);
+      });
+    });
+    /* --- Đăng nhập admin qua /api/admin --- */
+    $("adminLoginForm").addEventListener("submit", function(e){
+      e.preventDefault();
+      var u = $("adminLoginUsername").value.trim().toLowerCase();
+      var pw = $("adminLoginPassword").value;
+      if (!validUsername(u)){ setAdminMsg("adminLoginMsg", "Tên đăng nhập chưa hợp lệ — chỉ chữ thường không dấu, số và dấu _.", false); return; }
+      if (!pw){ setAdminMsg("adminLoginMsg", "Anh nhập mật khẩu của tài khoản admin nhé.", false); return; }
+      var btn = $("adminLoginBtn"); btn.disabled = true; btn.textContent = "Đang đăng nhập…"; setAdminMsg("adminLoginMsg", "", true);
+      adminApi({ action: "login", username: u, password: pw }, false).then(function(res){
+        btn.disabled = false; btn.textContent = "Đăng nhập quản trị";
+        $("adminLoginPassword").value = "";
+        if (res.data && res.data.token){
+          adminStoreToken(res.data.token, res.data.expires);
+          toast("Đăng nhập quản trị thành công. Chào anh!");
+          adminEnterDash();
+        } else {
+          /* Hiện đúng thông báo lỗi của máy chủ: sai mật khẩu, chưa kích hoạt,
+             hoặc quản trị chưa được bật. */
+          setAdminMsg("adminLoginMsg", (res.data && res.data.message) ? res.data.message : "Đăng nhập quản trị không thành công. Anh thử lại nhé.", false);
+        }
+      }).catch(function(){
+        btn.disabled = false; btn.textContent = "Đăng nhập quản trị";
+        $("adminLoginPassword").value = "";
+        setAdminMsg("adminLoginMsg", "Không gọi được máy chủ quản trị (/api/admin). Anh kiểm tra mạng rồi thử lại.", false);
+      });
+    });
+    /* --- Bảng quản trị: tìm kiếm, lọc, làm mới, đăng xuất --- */
+    $("adminSearch").addEventListener("input", adminRenderTable);
+    $("adminGradeFilter").addEventListener("change", adminRenderTable);
+    $("adminRefreshBtn").addEventListener("click", adminLoadList);
+    $("adminLogoutBtn").addEventListener("click", function(){
+      adminClearToken();
+      adminStudents = [];
+      $("adminLoginPassword").value = "";
+      adminShowLogin("Đã đăng xuất quản trị. Phiên quản trị trên trình duyệt này đã được xoá.", true);
+      toast("Đã đăng xuất quản trị.");
+    });
+    /* --- Xóa tài khoản: hộp xác nhận ghi rõ tên đăng nhập --- */
+    $("adminTbody").addEventListener("click", function(e){
+      var btn = e.target && e.target.closest ? e.target.closest("[data-admin-delete]") : null;
+      if (!btn) return;
+      adminPendingDelete = { id: btn.getAttribute("data-admin-delete"), username: btn.getAttribute("data-admin-username") || "" };
+      $("adminDeleteText").textContent = "Anh sắp xóa tài khoản học sinh có tên đăng nhập “" + adminPendingDelete.username + "”. Toàn bộ hồ sơ, XP và lịch sử học tập của tài khoản này sẽ bị xóa khỏi máy chủ và không khôi phục được.";
+      $("adminDeleteModal").classList.add("show");
+    });
+    $("adminDeleteCancel").addEventListener("click", function(){
+      adminPendingDelete = null;
+      $("adminDeleteModal").classList.remove("show");
+    });
+    $("adminDeleteModal").addEventListener("click", function(e){
+      if (e.target === this){ adminPendingDelete = null; this.classList.remove("show"); }
+    });
+    $("adminDeleteConfirm").addEventListener("click", function(){
+      if (!adminPendingDelete) return;
+      var target = adminPendingDelete;
+      var btn = this; btn.disabled = true; btn.textContent = "Đang xóa…";
+      adminApi({ action: "delete", userId: target.id }, true).then(function(res){
+        btn.disabled = false; btn.textContent = "Xóa tài khoản này";
+        $("adminDeleteModal").classList.remove("show");
+        adminPendingDelete = null;
+        if (res.status === 401 || res.status === 403){ adminSessionExpired(res.data.message); return; }
+        if (res.data && res.data.ok){
+          adminStudents = adminStudents.filter(function(s){ return String(s.id) !== String(target.id); });
+          adminRenderStats(null);
+          adminRenderTable();
+          toast("Đã xóa tài khoản “" + target.username + "”.");
+        } else {
+          setAdminMsg("adminDashMsg", (res.data && res.data.message) ? res.data.message : "Máy chủ chưa xóa được tài khoản này. Anh thử lại nhé.", false);
+        }
+      }).catch(function(){
+        btn.disabled = false; btn.textContent = "Xóa tài khoản này";
+        $("adminDeleteModal").classList.remove("show");
+        adminPendingDelete = null;
+        setAdminMsg("adminDashMsg", "Không gọi được máy chủ quản trị (/api/admin) để xóa. Anh kiểm tra mạng rồi thử lại.", false);
+      });
+    });
     </script>
   </body>
 </html>
