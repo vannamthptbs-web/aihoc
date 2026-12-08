@@ -1047,9 +1047,22 @@
           hints:["Nhớ thứ tự: trong ngoặc trước, nhân chia trước cộng trừ sau.","Em tính từng cụm nhân/chia trước, rồi mới cộng/trừ từ trái sang phải."],
           steps:["Thực hiện theo thứ tự: ngoặc → nhân, chia → cộng, trừ.","Kết quả: "+expr[1].trim()+" = "+fmt(val)+"."] };
       }
-      /* Phép tính trần kiểu "2 + 6" (học sinh lớp 1–3 thường chỉ gõ như vậy) cũng là một bài toán có đáp án rõ ràng */
+      /* Phép tính trần kiểu "2 + 6" (học sinh lớp 1–3 thường chỉ gõ như vậy) cũng là một bài toán có đáp án rõ ràng.
+         Học sinh lớp nhỏ còn hay viết kèm chữ: "2 + 6 bằng mấy", "tính 2 + 6", "tính 2 + 6 bằng mấy" —
+         nên phải bóc lớp chữ thừa ở đầu/cuối trước, và nếu vẫn không khớp thì tìm phép + / − ở bất kỳ vị trí nào trong câu. */
       var trimmedQ = text.trim().replace(/\s*=\s*\?\s*$/, "").replace(/\s*=\s*$/, "");
-      var simple = trimmedQ.match(/^(\d+(?:[.,]\d+)?)\s*([+\-−*×:])\s*(\d+(?:[.,]\d+)?)$/);
+      var cleanedQ = trimmedQ
+        .replace(/^\s*(?:tính|hãy tính|tính giúp em|cho em hỏi|em hỏi)[:\s]+/i, "")
+        .replace(/\s*(?:bằng mấy|bằng bao nhiêu|là mấy|là bao nhiêu)\s*(?:ạ|nhỉ|hả)?\s*\??\s*$/i, "")
+        .replace(/\s*bằng\s*\??\s*$/, "")
+        .replace(/\?\s*$/, "").trim();
+      var simple = cleanedQ.match(/^(\d+(?:[.,]\d+)?)\s*([+\-−*×:])\s*(\d+(?:[.,]\d+)?)$/) || trimmedQ.match(/^(\d+(?:[.,]\d+)?)\s*([+\-−*×:])\s*(\d+(?:[.,]\d+)?)$/);
+      if (!simple){
+        var embQ = text.match(/(\d+(?:[.,]\d+)?)\s*([+\-−])\s*(\d+(?:[.,]\d+)?)/);
+        if (embQ && ((state.grade && state.grade <= 3) || /bằng|tính/i.test(text) || text.trim().length <= 24)){
+          simple = [embQ[0], embQ[1], embQ[2], embQ[3]];
+        }
+      }
       if (simple){
         var sa = +simple[1].replace(",", "."), sop = simple[2], sb = +simple[3].replace(",", ".");
         var sval = null;
@@ -1303,7 +1316,27 @@
       if (m) fig = parseFigureTag(m[1].toLowerCase(), m[2].trim());
       return { text: stripFigureTags(raw), fig: fig };
     }
-    /* Tự suy hình từ bài toán đang học khi gia sư không gắn thẻ hình */
+    /* Nhận diện phép cộng/trừ nhỏ ở BẤT KỲ vị trí nào trong câu hỏi của học sinh —
+       "2 + 6 bằng mấy", "2+6", "tính 2 + 6", "tính 2 + 6 bằng mấy" đều nhận được.
+       Bản cũ neo phép tính ở đầu/cuối câu nên hễ học sinh viết kèm "bằng mấy"
+       là không ra hình nữa. Giới hạn giữ nguyên cho trục số đếm: số hạng thứ hai
+       1–12 bước nhảy, số đầu ≤ 50, phép trừ không âm. */
+    function detectDemFromText(text){
+      if (!text) return null;
+      var re = /(\d{1,2})\s*([+\-−])\s*(\d{1,2})(?!\d)/g, m;
+      while ((m = re.exec(String(text))) !== null){
+        var a = +m[1], b = +m[3], op = m[2] === "+" ? "+" : "-";
+        if (b < 1 || b > 12 || a > 50) continue;
+        if (op === "-" && a < b) continue;
+        if (op === "+" && a + b > 60) continue;
+        return { type: "dem", a: a, op: op, b: b };
+      }
+      return null;
+    }
+    /* Tự suy hình từ bài toán đang học khi gia sư không gắn thẻ hình.
+       Không phụ thuộc thẻ [HINH:...] của AI: trang tự đọc chính câu hỏi của
+       học sinh. Thứ tự ưu tiên giữ nguyên — hình chữ nhật / hình vuông / phân số
+       xét trước, rồi mới tới hình đếm cho phép cộng/trừ nhỏ (lớp 1–3 luôn có hình). */
     function autoFigureFor(sess){
       if (!sess) return null;
       var p = sess.parsed, text = sess.text || "", ns, m;
@@ -1320,19 +1353,15 @@
           m = text.match(/(\d{1,2})\s*\/\s*(\d{1,2})/);
           if (m && +m[2] >= 2 && +m[2] <= 24 && +m[1] <= +m[2]) return { type: "frac", n: +m[1], d: +m[2] };
         }
-        if (p.kind === "expr"){
-          m = text.replace(/^\s*tính\s*/i, "").trim().match(/^(\d{1,2})\s*([+\-−])\s*(\d{1,2})/);
-          if (m && +m[3] >= 1 && +m[3] <= 12 && !(m[2] !== "+" && +m[1] < +m[3]))
-            return { type: "dem", a: +m[1], op: m[2] === "+" ? "+" : "-", b: +m[3] };
-        }
       }
       if (/chữ nhật/.test(text.toLowerCase())){
         ns = numsIn(text);
         if (ns.length >= 2 && ns[0] > 0 && ns[0] <= 500 && ns[1] > 0 && ns[1] <= 500) return { type: "rect", a: ns[0], b: ns[1] };
       }
-      m = text.trim().match(/^(\d{1,2})\s*([+\-−])\s*(\d{1,2})\s*(=\s*\?)?\s*$/);
-      if (m && +m[3] >= 1 && +m[3] <= 12 && !(m[2] !== "+" && +m[1] < +m[3]))
-        return { type: "dem", a: +m[1], op: m[2] === "+" ? "+" : "-", b: +m[3] };
+      /* Phép cộng/trừ nhỏ: tìm trong toàn bộ câu hỏi, kể cả khi parsed không
+         nhận ra (câu có chữ kèm theo) và kể cả khi AI không gắn thẻ hình. */
+      var dem = detectDemFromText(text);
+      if (dem) return dem;
       return null;
     }
     function svgDem(spec){
@@ -1455,7 +1484,8 @@
       body.innerHTML = fmtRich(figInfo.text);
       d.appendChild(body);
       var spec = figInfo.fig;
-      if (!spec && cls.indexOf("tutor") >= 0 && session && !session.figShown){
+      if (spec && session) session.figShown = true;
+      if (!spec && cls.indexOf("tutor") >= 0 && session && !session.figShown && !session.figHold){
         spec = autoFigureFor(session);
         if (spec) session.figShown = true;
       }
@@ -1501,7 +1531,7 @@
         return;
       }
       var parsed = parseProblem(text);
-      session = { text:text, parsed:parsed, hintIdx:0, attempts:0, wrong:0, revealed:false, done:false, genericStage:0 };
+      session = { text:text, parsed:parsed, hintIdx:0, attempts:0, wrong:0, revealed:false, done:false, genericStage:0, figShown:false, figHold:false };
       $("attemptBox").hidden = false; $("similarRow").hidden = true;
       $("revealBtn").disabled = true;
       $("revealNote").textContent = "Nút “Xem lời giải” mở sau khi em nộp bài thử, hoặc sai " + wrongThreshold() + " lần.";
@@ -1539,11 +1569,14 @@
       if (weak && parsed && parsed.topic !== weak) open += " (Nhắc nhỏ: phần \"" + weak + "\" em còn hay sai, hôm nào mình ôn riêng phần đó.)";
       if (mode === "six") open += " Mình đi theo 6 bước: đọc đề → phân tích → lập kế hoạch → thực hiện → kiểm tra → trình bày.";
       if (state.style === "concise") open = "Vào việc luôn nhé " + greetName() + ": không có đáp án sẵn, em tự làm, gia sư chỉ gỡ đúng chỗ bí.";
+      /* Giữ hình lại cho câu hướng dẫn đầu tiên ("Bước đầu tiên") — lời chào mở đầu chưa phải câu hướng dẫn */
+      if (session) session.figHold = true;
       addMsg(open, "tutor", "Gia sư");
       if (state.style === "example" && parsed){
         var exText = exampleFor(parsed);
         if (exText) addMsg("Trước hết, xem một ví dụ mẫu với số khác hẳn (đã giải sẵn để em thấy cách làm — đây KHÔNG phải bài của em):\n" + exText + "\nXem xong, quay lại bài của em và thử bước đầu tiên nhé.", "tutor", "Gia sư · Ví dụ mẫu");
       }
+      if (session) session.figHold = false;
       var firstQ = parsed ? parsed.hints[0] : g.steps[0];
       addMsg("Bước đầu tiên: " + firstQ, "tutor", "Gia sư · Nấc 1 — Em thử nghĩ trước");
       pushHistory("model", open + " Bước đầu tiên: " + firstQ);
@@ -1665,7 +1698,7 @@
     function repairHintFor(p, got){
       if (!p) return "";
       if (p.kind === "expr" && session && session.text){
-        var sm = session.text.trim().match(/^(\d+(?:[.,]\d+)?)\s*([+\-−*×:])\s*(\d+(?:[.,]\d+)?)/);
+        var sm = session.text.match(/(\d+(?:[.,]\d+)?)\s*([+\-−*×:])\s*(\d+(?:[.,]\d+)?)/);
         if (sm){
           var ra = +sm[1].replace(",", "."), rop = sm[2], rb = +sm[3].replace(",", ".");
           if (rop === "+"){
