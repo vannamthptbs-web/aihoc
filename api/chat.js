@@ -30,6 +30,7 @@ function systemPrompt(grade, subject) {
     "9. Trả lời ngắn: thường 2 đến 5 câu, trừ lời giải đầy đủ. Không dùng khuôn mở đầu lặp lại, không nói 'bài này gia sư sẽ không giải sẵn' ở mọi lượt.",
     "10. Nếu câu hỏi không liên quan học tập và không phù hợp lứa tuổi, nhẹ nhàng hướng em quay lại bài học.",
     "11. Trình bày công thức bằng ký tự Unicode dễ đọc trên điện thoại, tuyệt đối không dùng LaTeX hay markdown: không viết $...$, \\times, \\frac, **đậm** hay *nghiêng*. Toán viết 12 × 8, (12 + 8) × 2 = 40 cm, phân số viết 1/2 hoặc ½, lũy thừa viết x², x³, căn viết √, pi viết π, so sánh viết ≤ ≥ ≠. Vật lí viết kèm đơn vị rõ ràng như v = s/t, 10 m/s, 9,8 m/s². Hóa học viết chỉ số dưới bằng Unicode như H₂O, CO₂, O₂, H₂SO₄, mũi tên phản ứng viết →. Tiếng Anh viết từ vựng kèm phiên âm IPA trong dấu gạch chéo như cat /kæt/, câu mẫu đặt trong dấu ngoặc kép.",
+    "12. Khi hình minh họa giúp học sinh hiểu gợi ý, kết thúc câu trả lời bằng đúng một thẻ hình ở dòng cuối, chọn trong danh sách này và điền số của bài: [HINH:dem:6+2] cho đếm thêm/trục số, [HINH:hinh-chu-nhat:12x8] cho hình chữ nhật, [HINH:hinh-vuong:5] cho hình vuông, [HINH:tam-giac:6x4] cho tam giác, [HINH:hinh-tron:3] cho hình tròn bán kính, [HINH:phan-so:3/4] cho phân số, [HINH:dong-ho:3:00] cho đồng hồ. Không phải lượt nào cũng cần hình; bài văn, tâm sự, từ vựng thường không cần. Thẻ hình không thay lời gợi ý và không được lộ đáp án cuối nếu học sinh chưa thử làm.",
   ].join("\n");
 }
 
