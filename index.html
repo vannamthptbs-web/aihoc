@@ -255,6 +255,47 @@
       .commit-grid li::before{content:"✕";flex:none;width:23px;height:23px;border-radius:50%;background:var(--coral-soft);color:var(--coral);font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;margin-top:2px}
       @media (max-width:920px){.plans-grid{grid-template-columns:1fr;max-width:520px;margin:0 auto}.plan-price-note{min-height:0}}
       @media (max-width:560px){.commit-grid{grid-template-columns:1fr}.plans-menu-btn,.account-btn{font-size:13.5px;padding:8px 13px}}
+      .plans-register-note{text-align:center;color:var(--muted);font-size:14.5px;margin:20px auto 0;max-width:720px}
+      .plans-register-note strong{color:var(--teal-dark)}
+      /* ---------- FORM ĐĂNG KÝ GÓI + TRẠNG THÁI GÓI ---------- */
+      .pkg-box{background:var(--surface);color:var(--ink);border-radius:var(--r-lg);border:2px solid var(--amber);max-width:560px;width:100%;max-height:calc(100vh - 32px);overflow-y:auto;padding:22px;box-shadow:var(--shadow);position:relative}
+      .pkg-box h3{font-size:21px;padding-right:46px;margin-bottom:4px}
+      .pkg-box .hintline{font-size:14px;color:var(--muted);margin:0 0 14px}
+      .pkg-form .fld{margin-bottom:13px}
+      .pkg-form label{font-weight:600;font-size:14.5px;display:block;margin-bottom:6px}
+      .pkg-form input,.pkg-form textarea{width:100%;border:2px solid var(--line);border-radius:var(--r-sm);padding:10px 12px;background:var(--surface)}
+      .pkg-form textarea{min-height:76px;resize:vertical}
+      .pkg-login-note{background:var(--amber-soft);border:1.5px solid var(--amber);border-radius:var(--r-md);padding:13px 15px;font-size:14.5px;margin-bottom:14px}
+      .pkg-login-note p{margin:0 0 10px}
+      .pkg-msg{margin-top:12px;padding:12px 14px;border-radius:var(--r-md);font-size:14.5px;display:none}
+      .pkg-msg.show{display:block}
+      .pkg-msg.ok{background:var(--teal-soft);border:1.5px solid var(--teal)}
+      .pkg-msg.err{background:var(--coral-soft);border:1.5px solid var(--coral)}
+      .pkg-status{margin-top:12px;padding:12px 15px;border-radius:var(--r-md);font-size:14.5px;border:1.5px solid var(--line);background:var(--surface2)}
+      .pkg-status strong{color:var(--teal-dark)}
+      .pkg-status.pending{background:var(--amber-soft);border-color:var(--amber)}
+      .pkg-status.approved{background:var(--teal-soft);border-color:var(--teal)}
+      .pkg-status.rejected{background:var(--coral-soft);border-color:var(--coral)}
+      .pkg-status .pkg-reason{display:block;margin-top:4px;color:var(--muted)}
+      /* ---------- ADMIN: YÊU CẦU ĐĂNG KÝ GÓI ---------- */
+      .admin-pkgs{margin:6px 0 22px;border:2px solid var(--amber);border-radius:var(--r-lg);padding:18px;background:var(--surface2)}
+      .admin-pkgs-head{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:6px}
+      .admin-pkgs-head h3{font-size:19px}
+      .admin-pkgs .hintline{font-size:13.5px;color:var(--muted);margin:0 0 12px}
+      .admin-pkg-list{display:flex;flex-direction:column;gap:12px}
+      .admin-pkg-card{background:var(--surface);border:2px solid var(--line);border-radius:var(--r-md);padding:15px 17px}
+      .admin-pkg-top{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:8px}
+      .admin-pkg-name{font-weight:800;font-family:"Baloo 2",sans-serif;font-size:17px}
+      .admin-pkg-badge{background:var(--amber-soft);border:1.5px solid var(--amber);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700}
+      .admin-pkg-badge.school{background:var(--sky-soft);border-color:var(--sky)}
+      .admin-pkg-meta{display:grid;grid-template-columns:1fr 1fr;gap:5px 20px;font-size:14.5px;margin-bottom:12px}
+      .admin-pkg-meta .k{color:var(--muted);font-size:13px;display:block}
+      .admin-pkg-meta a{color:var(--teal-dark);font-weight:700}
+      @media (max-width:560px){.admin-pkg-meta{grid-template-columns:1fr}.admin-pkgs{padding:14px}}
+      .reject-box{background:var(--surface);color:var(--ink);border-radius:var(--r-lg);border:2px solid var(--bad);max-width:460px;width:100%;padding:22px;box-shadow:var(--shadow)}
+      .reject-box h3{font-size:18px;margin-bottom:8px}
+      .reject-box label{font-weight:600;font-size:14.5px;display:block;margin-bottom:6px}
+      .reject-box textarea{width:100%;border:2px solid var(--line);border-radius:var(--r-sm);padding:10px 12px;background:var(--surface);min-height:84px;resize:vertical;margin-bottom:12px}
       footer{margin-top:40px;border-top:2px solid var(--line);padding-top:18px;color:var(--muted);font-size:14px}
       /* ---------- ADMIN ---------- */
       .admin-link-row{margin-top:14px;text-align:right}
@@ -575,7 +616,7 @@
               <li>Nhắc học đều, mục tiêu tuần và tổng kết cuối tuần</li>
               <li>Nhiều hồ sơ con trong một tài khoản gia đình</li>
             </ul>
-            <button class="btn" type="button" disabled>Sắp ra mắt</button>
+            <button class="btn" type="button" data-package-register="family">Đăng ký gói</button>
           </article>
 
           <article class="plan-card">
@@ -590,9 +631,11 @@
               <li>Hỗ trợ triển khai, tập huấn ngắn</li>
               <li>Tùy chọn nội dung ôn tập bám kế hoạch dạy học của trường</li>
             </ul>
-            <button class="btn" type="button" disabled>Sắp ra mắt</button>
+            <button class="btn" type="button" data-package-register="school">Đăng ký gói</button>
           </article>
         </div>
+
+        <p class="plans-register-note">Đăng ký <strong>Gói gia đình</strong> hoặc <strong>Gói lớp học / nhà trường</strong> chưa thanh toán online — quản trị sẽ liên hệ theo số điện thoại anh/chị để lại để xác nhận trước khi kích hoạt gói.</p>
 
         <div class="plans-commit">
           <h3>Cam kết của Học cùng sóc AI</h3>
@@ -666,6 +709,17 @@
 
         <div id="adminDashView" hidden>
           <div class="admin-stats" id="adminStats"></div>
+
+          <section class="admin-pkgs" aria-labelledby="adminPkgsTitle">
+            <div class="admin-pkgs-head">
+              <h3 id="adminPkgsTitle">Yêu cầu đăng ký gói</h3>
+              <button class="btn secondary small" id="adminPkgRefreshBtn" type="button">Làm mới yêu cầu</button>
+            </div>
+            <p class="hintline">Các đăng ký Gói gia đình và Gói lớp học / nhà trường đang chờ duyệt. Bấm <strong>Duyệt</strong> để kích hoạt gói cho tài khoản, hoặc <strong>Từ chối</strong> kèm lý do để người đăng ký thấy được trong hộp tài khoản của họ.</p>
+            <div class="admin-msg" id="adminPkgMsg" role="status"></div>
+            <div class="admin-pkg-list" id="adminPkgList"></div>
+            <div class="empty" id="adminPkgEmpty" hidden>Hiện không có yêu cầu đăng ký gói nào đang chờ duyệt.</div>
+          </section>
           <div class="admin-toolbar">
             <div class="fld">
               <label for="adminSearch">Tìm kiếm học sinh</label>
@@ -778,6 +832,7 @@
               <button class="btn danger small" id="logoutBtn" type="button">Đăng xuất</button>
             </div>
           </div>
+          <div class="pkg-status" id="packageStatus" role="status">Gói hiện tại: <strong>Gói miễn phí</strong></div>
           <p class="sync-note" id="syncStatus">Hồ sơ, XP và lịch sử đang tự động đồng bộ lên máy chủ mỗi khi em học.</p>
         </div>
       </section>
@@ -792,6 +847,56 @@
         <div class="btn-row">
           <button class="btn secondary" id="adminDeleteCancel" type="button">Hủy, giữ lại</button>
           <button class="btn danger" id="adminDeleteConfirm" type="button">Xóa tài khoản này</button>
+        </div>
+      </div>
+    </div>
+    <!-- HỘP ĐĂNG KÝ GÓI GIA ĐÌNH / LỚP HỌC -->
+    <div class="modal-overlay" id="packageModal" role="dialog" aria-modal="true" aria-labelledby="packageTitle">
+      <div class="pkg-box">
+        <button class="auth-close" id="packageCloseBtn" type="button" aria-label="Đóng hộp đăng ký gói">×</button>
+        <h3 id="packageTitle">Đăng ký gói</h3>
+        <p class="hintline" id="packageHint">Để lại thông tin liên hệ, quản trị sẽ liên hệ xác nhận trước khi kích hoạt gói. Chưa thanh toán online ở bước này.</p>
+        <div class="pkg-login-note" id="packageLoginNote" hidden>
+          <p><strong>Anh/chị chưa đăng nhập tài khoản.</strong> Hãy đăng nhập hoặc đăng ký tài khoản trước, rồi quay lại gửi đăng ký gói — gói sẽ được gắn với chính tài khoản đó.</p>
+          <button class="btn small" id="packageLoginBtn" type="button">Đăng nhập / Đăng ký tài khoản</button>
+        </div>
+        <form class="pkg-form" id="packageForm" autocomplete="on" novalidate>
+          <div class="fld">
+            <label for="pkgName">Họ tên người đăng ký *</label>
+            <input type="text" id="pkgName" placeholder="Ví dụ: Nguyễn Văn Nam" autocomplete="name" />
+          </div>
+          <div class="fld">
+            <label for="pkgPhone">Số điện thoại *</label>
+            <input type="tel" id="pkgPhone" placeholder="Ví dụ: 0901234567" autocomplete="tel" inputmode="tel" />
+          </div>
+          <div class="fld">
+            <label for="pkgSchool" id="pkgSchoolLabel">Trường / lớp</label>
+            <input type="text" id="pkgSchool" placeholder="Ví dụ: Trường THCS Bình Sơn — Lớp 6A1" autocomplete="organization" />
+          </div>
+          <div class="fld">
+            <label for="pkgNote">Ghi chú</label>
+            <textarea id="pkgNote" placeholder="Ví dụ: Đăng ký cho 2 con, hoặc số lớp / số học sinh dự kiến…"></textarea>
+          </div>
+          <div class="btn-row">
+            <button class="btn" id="packageSubmitBtn" type="submit">Gửi đăng ký gói</button>
+            <button class="btn secondary" id="packageCancelBtn" type="button">Hủy</button>
+          </div>
+          <div class="pkg-msg" id="packageMsg" role="status"></div>
+        </form>
+      </div>
+    </div>
+
+    <!-- HỘP TỪ CHỐI YÊU CẦU ĐĂNG KÝ GÓI -->
+    <div class="modal-overlay" id="adminRejectModal" role="dialog" aria-modal="true" aria-labelledby="adminRejectTitle">
+      <div class="reject-box">
+        <h3 id="adminRejectTitle">Từ chối yêu cầu đăng ký gói?</h3>
+        <p id="adminRejectText" style="font-size:15px;margin:0 0 14px"></p>
+        <label for="adminRejectReason">Lý do từ chối *</label>
+        <textarea id="adminRejectReason" placeholder="Ví dụ: Chưa liên hệ được qua số điện thoại đã đăng ký, anh/chị kiểm tra lại giúp…"></textarea>
+        <div class="pkg-msg" id="adminRejectMsg" role="status" style="margin:0 0 12px"></div>
+        <div class="btn-row">
+          <button class="btn secondary" id="adminRejectCancel" type="button">Hủy, giữ yêu cầu</button>
+          <button class="btn danger" id="adminRejectConfirm" type="button">Từ chối yêu cầu này</button>
         </div>
       </div>
     </div>
@@ -950,6 +1055,7 @@
       };
       return sb.from("profiles").select("*").eq("id", user.id).maybeSingle().then(function(res){
         var row = res && res.data;
+        profileRowPackage = row || null;
         if (row){
           if (row.username) state.username = row.username;
           if (row.display_name) state.name = row.display_name;
@@ -966,6 +1072,7 @@
         if (!row && !md.learning) syncToServer(false);
         return true;
       }).catch(function(){
+        profileRowPackage = null;
         applyMeta();
         try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch(e){}
         if ($("nameInput")) $("nameInput").value = state.name || "";
@@ -985,6 +1092,7 @@
       if (ab) ab.textContent = currentUser ? ((state.name || state.username || "Tài khoản của em") + (state.grade ? " · Lớp " + state.grade : "")) : "Đăng nhập / Đăng ký";
       var pa = $("pAccount"); if (pa) pa.textContent = currentUser ? ((state.username || "—") + " (đã đăng nhập, đồng bộ máy chủ)") : "Khách (chưa đăng nhập)";
       var ps = $("pSchool"); if (ps) ps.textContent = state.school || "Chưa có";
+      renderPackageStatus();
     }
     function friendlyAuthError(err){
       var m = (err && err.message) ? err.message : String(err || "");
@@ -2244,7 +2352,7 @@
     $("tabRegister").addEventListener("click", function(){ setAuthTab(true); });
     $("tabLogin").addEventListener("click", function(){ setAuthTab(false); });
     /* Hộp tài khoản dạng cửa sổ nổi: mở bằng nút nhỏ ở góc trên bên phải, đóng bằng nút ×, bấm ra ngoài hoặc phím Esc */
-    function openAuthModal(){ $("authModal").classList.add("show"); }
+    function openAuthModal(){ $("authModal").classList.add("show"); renderPackageStatus(); refreshPackageStatus(); }
     function closeAuthModal(){ $("authModal").classList.remove("show"); }
     $("accountBtn").addEventListener("click", openAuthModal);
     /* Nút Dùng thử miễn phí ở gói miễn phí: mở hộp tài khoản ở tab Đăng ký */
@@ -2283,6 +2391,7 @@
           setAuthMsg("", true);
           closeAuthModal();
           toast("Tạo tài khoản thành công! Chào " + (state.name || u) + " — đã đăng nhập, hồ sơ từ nay lưu trên máy chủ.");
+          resumePendingPackage();
         } else {
           save(); renderProfile();
           setAuthMsg("Đã tạo tài khoản “" + u + "”. Nếu chưa tự đăng nhập được, quản trị cần tắt mục “Confirm email” trong Supabase (Authentication → Providers → Email) vì tài khoản này dùng tên đăng nhập, không có hộp thư thật để bấm link xác nhận. Sau khi tắt, em sang thẻ Đăng nhập để vào học.", false);
@@ -2310,6 +2419,7 @@
           renderProfile(); renderReview(); renderExamples();
           closeAuthModal();
           toast("Đăng nhập thành công! Chào " + greetName() + " — hồ sơ, XP và lịch sử đã tải từ máy chủ.");
+          resumePendingPackage();
         });
       }).catch(function(err){
         btn.disabled = false; btn.textContent = "Đăng nhập";
@@ -2319,6 +2429,7 @@
     $("logoutBtn").addEventListener("click", function(){
       var finish = function(){
         currentUser = null;
+        profileRowPackage = null; localPackageOverride = null; pendingPackage = null;
         state = { name:"", school:"", username:"", grade:null, subject:null, difficulty:"auto", style:"socratic", xp:0, streak:1, lastDay:todayStr(), totalRight:0, totalDone:0, topics:{}, history:[] };
         try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch(e){}
         $("nameInput").value = ""; if ($("schoolInput")) $("schoolInput").value = "";
@@ -2330,6 +2441,226 @@
       if (sb){ sb.auth.signOut().then(finish).catch(finish); } else finish();
     });
     $("syncNowBtn").addEventListener("click", function(){ syncToServer(true); });
+
+    /* ================= ĐĂNG KÝ GÓI GIA ĐÌNH / LỚP HỌC =================
+       - Gửi đăng ký: POST /api/packages {action:"request", package:"family"|"school", ...}
+         kèm access token Supabase hiện tại ở header Authorization.
+       - Trạng thái gói của tài khoản đọc từ thông tin tài khoản hiện tại
+         (user_metadata của Supabase + dòng profiles nếu máy chủ ghi ở đó). */
+    var profileRowPackage = null;   /* dòng profiles gần nhất, để đọc trạng thái gói */
+    var localPackageOverride = null; /* trạng thái vừa gửi trong phiên này, chờ máy chủ xác nhận lại */
+    var pendingPackage = null;       /* gói đang đăng ký dở khi phải đăng nhập trước */
+    var currentPackage = "family";
+    var packageSending = false;
+
+    function packageLabel(pkg){
+      if (pkg === "family") return "Gói gia đình";
+      if (pkg === "school") return "Gói lớp học / nhà trường";
+      if (pkg === "free") return "Gói miễn phí";
+      return pkg ? String(pkg) : "";
+    }
+    function normPackageStatus(v){
+      var s = String(v == null ? "" : v).trim().toLowerCase();
+      if (!s) return "";
+      if (s === "pending" || s === "waiting" || s === "cho_duyet" || s === "chờ duyệt" || s === "dang_cho_duyet") return "pending";
+      if (s === "approved" || s === "active" || s === "da_duyet" || s === "đã duyệt" || s === "accepted") return "approved";
+      if (s === "rejected" || s === "denied" || s === "tu_choi" || s === "từ chối" || s === "declined") return "rejected";
+      return s;
+    }
+    function extractPackageInfo(src){
+      var out = { status: "", pkg: "", reason: "" };
+      if (!src || typeof src !== "object") return out;
+      var nested = src.package_request || src.packageRequest || src.package_info || src.packageInfo || null;
+      var sources = nested && typeof nested === "object" ? [nested, src] : [src];
+      sources.forEach(function(o){
+        if (!out.status) out.status = normPackageStatus(o.package_status || o.packageStatus || o.plan_status || o.planStatus || o.request_status || o.requestStatus || o.status);
+        if (!out.pkg) out.pkg = String(o.package || o.plan || o.package_type || o.packageType || o.requested_package || o.requestedPackage || "").trim().toLowerCase();
+        if (!out.reason) out.reason = String(o.package_reject_reason || o.packageRejectReason || o.reject_reason || o.rejectReason || o.rejection_reason || o.rejectionReason || o.reason || "").trim();
+      });
+      if (out.pkg === "free" && !out.status) out.pkg = "";
+      return out;
+    }
+    function currentPackageInfo(){
+      var info = { status: "", pkg: "", reason: "" };
+      [extractPackageInfo(currentUser ? currentUser.user_metadata : null),
+       extractPackageInfo(currentUser ? currentUser.app_metadata : null),
+       extractPackageInfo(profileRowPackage)].forEach(function(part){
+        if (part.status) info.status = part.status;
+        if (part.pkg) info.pkg = part.pkg;
+        if (part.reason) info.reason = part.reason;
+      });
+      if (localPackageOverride){
+        if (localPackageOverride.status) info.status = localPackageOverride.status;
+        if (localPackageOverride.pkg) info.pkg = localPackageOverride.pkg;
+        if (localPackageOverride.reason) info.reason = localPackageOverride.reason;
+      }
+      return info;
+    }
+    function renderPackageStatus(){
+      var box = $("packageStatus");
+      if (!box) return;
+      if (!currentUser){ box.className = "pkg-status"; box.innerHTML = "Gói hiện tại: <strong>Gói miễn phí</strong>"; return; }
+      var info = currentPackageInfo();
+      var label = packageLabel(info.pkg);
+      box.className = "pkg-status" + (info.status ? " " + info.status : "");
+      if (info.status === "pending"){
+        box.innerHTML = "Đăng ký " + esc(label || "gói") + ": <strong>đang chờ quản trị duyệt</strong>. Quản trị sẽ liên hệ xác nhận theo số điện thoại đã đăng ký.";
+      } else if (info.status === "approved"){
+        box.innerHTML = "Gói hiện tại: <strong>" + esc(label || "Gói đã duyệt") + "</strong> — đã được quản trị duyệt.";
+      } else if (info.status === "rejected"){
+        box.innerHTML = "Đăng ký " + esc(label || "gói") + ": <strong>đã bị từ chối</strong>." +
+          (info.reason ? "<span class=\"pkg-reason\">Lý do: " + esc(info.reason) + "</span>" : "") +
+          "<span class=\"pkg-reason\">Anh/chị có thể gửi lại đăng ký ở mục Các gói đăng ký.</span>";
+      } else if (info.pkg && info.pkg !== "free"){
+        box.innerHTML = "Gói hiện tại: <strong>" + esc(label) + "</strong>";
+      } else {
+        box.innerHTML = "Gói hiện tại: <strong>Gói miễn phí</strong>. Đăng ký Gói gia đình hoặc Gói lớp học / nhà trường ở mục Các gói đăng ký.";
+      }
+    }
+    function refreshPackageStatus(){
+      if (!sb || !currentUser) return;
+      var jobs = [];
+      if (sb.auth.getUser) jobs.push(sb.auth.getUser().then(function(res){
+        if (res && res.data && res.data.user) currentUser = res.data.user;
+      }).catch(function(){}));
+      jobs.push(sb.from("profiles").select("*").eq("id", currentUser.id).maybeSingle().then(function(res){
+        if (res && res.data) profileRowPackage = res.data;
+      }).catch(function(){}));
+      Promise.all(jobs).then(function(){
+        /* Máy chủ đã có trạng thái thật thì bỏ trạng thái tạm của phiên này */
+        var serverInfo = { status: "" };
+        [extractPackageInfo(currentUser ? currentUser.user_metadata : null),
+         extractPackageInfo(currentUser ? currentUser.app_metadata : null),
+         extractPackageInfo(profileRowPackage)].forEach(function(p){ if (p.status) serverInfo.status = p.status; });
+        if (serverInfo.status) localPackageOverride = null;
+        renderPackageStatus();
+      }).catch(function(){ renderPackageStatus(); });
+    }
+    function setPackageMsg(text, ok){
+      var m = $("packageMsg"); if (!m) return;
+      if (!text){ m.className = "pkg-msg"; m.textContent = ""; return; }
+      m.className = "pkg-msg show " + (ok ? "ok" : "err"); m.textContent = text;
+    }
+    function syncPackageLoginNote(){
+      var loggedIn = !!currentUser;
+      $("packageLoginNote").hidden = loggedIn;
+      $("packageSubmitBtn").disabled = !loggedIn || packageSending;
+      if (!loggedIn) $("packageSubmitBtn").textContent = "Đăng nhập trước rồi mới gửi được";
+      else if (!packageSending) $("packageSubmitBtn").textContent = "Gửi đăng ký gói";
+    }
+    function openPackageModal(pkg){
+      currentPackage = pkg === "school" ? "school" : "family";
+      $("packageTitle").textContent = "Đăng ký " + packageLabel(currentPackage).toLowerCase();
+      $("packageHint").textContent = currentPackage === "school"
+        ? "Dành cho giáo viên / nhà trường. Để lại thông tin liên hệ, quản trị sẽ liên hệ xác nhận trước khi kích hoạt gói. Chưa thanh toán online ở bước này."
+        : "Dành cho phụ huynh. Để lại thông tin liên hệ, quản trị sẽ liên hệ xác nhận trước khi kích hoạt gói. Chưa thanh toán online ở bước này.";
+      $("pkgSchoolLabel").textContent = currentPackage === "school" ? "Trường / lớp *" : "Trường / lớp (không bắt buộc)";
+      if (!$("pkgName").value && state.name) $("pkgName").value = state.name;
+      if (!$("pkgSchool").value && state.school) $("pkgSchool").value = state.school + (state.grade ? " — Lớp " + state.grade : "");
+      setPackageMsg("", true);
+      syncPackageLoginNote();
+      $("packageModal").classList.add("show");
+      var first = currentUser ? $("pkgName") : $("packageLoginBtn");
+      if (first) first.focus();
+    }
+    function closePackageModal(){ $("packageModal").classList.remove("show"); }
+    Array.prototype.forEach.call(document.querySelectorAll("[data-package-register]"), function(btn){
+      btn.addEventListener("click", function(){ openPackageModal(btn.getAttribute("data-package-register")); });
+    });
+    $("packageCloseBtn").addEventListener("click", closePackageModal);
+    $("packageCancelBtn").addEventListener("click", closePackageModal);
+    $("packageModal").addEventListener("click", function(e){ if (e.target === this) closePackageModal(); });
+    document.addEventListener("keydown", function(e){ if (e.key === "Escape") closePackageModal(); });
+    $("packageLoginBtn").addEventListener("click", function(){
+      pendingPackage = currentPackage;
+      closePackageModal();
+      setAuthTab(false);
+      openAuthModal();
+      toast("Anh/chị đăng nhập hoặc đăng ký tài khoản trước nhé — xong sẽ quay lại form đăng ký gói.");
+    });
+    /* Sau khi đăng nhập / đăng ký thành công mà đang đăng ký gói dở thì mở lại form */
+    function resumePendingPackage(){
+      if (!pendingPackage || !currentUser) return;
+      var pkg = pendingPackage; pendingPackage = null;
+      setTimeout(function(){ openPackageModal(pkg); }, 350);
+    }
+    function packagesApi(body, token){
+      var headers = { "Content-Type": "application/json" };
+      if (token) headers["Authorization"] = "Bearer " + token;
+      return fetch("/api/packages", { method: "POST", headers: headers, body: JSON.stringify(body) })
+        .then(function(r){
+          return r.json().then(function(data){ return { status: r.status, data: data || {} }; })
+            .catch(function(){ return { status: r.status, data: {} }; });
+        });
+    }
+    function serverErrorText(data, fallback){
+      if (data && typeof data.message === "string" && data.message) return data.message;
+      if (data && typeof data.error === "string" && data.error) return data.error;
+      return fallback;
+    }
+    $("packageForm").addEventListener("submit", function(e){
+      e.preventDefault();
+      if (packageSending) return;
+      if (!currentUser){
+        syncPackageLoginNote();
+        setPackageMsg("Anh/chị chưa đăng nhập tài khoản. Hãy đăng nhập hoặc đăng ký tài khoản trước rồi mới gửi đăng ký gói được.", false);
+        return;
+      }
+      var fullName = $("pkgName").value.trim();
+      var phone = $("pkgPhone").value.trim();
+      var schoolClass = $("pkgSchool").value.trim();
+      var note = $("pkgNote").value.trim();
+      if (!fullName){ setPackageMsg("Anh/chị điền họ tên người đăng ký nhé.", false); $("pkgName").focus(); return; }
+      var phoneDigits = phone.replace(/[^0-9]/g, "");
+      if (!phone || phoneDigits.length < 9 || phoneDigits.length > 15){
+        setPackageMsg("Số điện thoại chưa đúng — anh/chị kiểm tra lại giúp (ví dụ: 0901234567).", false); $("pkgPhone").focus(); return;
+      }
+      if (currentPackage === "school" && !schoolClass){
+        setPackageMsg("Gói lớp học / nhà trường cần điền trường / lớp để quản trị xác nhận.", false); $("pkgSchool").focus(); return;
+      }
+      if (!sb){ setPackageMsg("Chưa kết nối được tới máy chủ tài khoản. Anh/chị kiểm tra mạng rồi thử lại.", false); return; }
+      packageSending = true;
+      var btn = $("packageSubmitBtn");
+      btn.disabled = true; btn.textContent = "Đang gửi đăng ký…";
+      setPackageMsg("Đang gửi đăng ký " + packageLabel(currentPackage).toLowerCase() + " tới quản trị…", true);
+      var finish = function(){
+        packageSending = false;
+        syncPackageLoginNote();
+      };
+      sb.auth.getSession().then(function(res){
+        var sess = res && res.data && res.data.session;
+        var token = sess && sess.access_token;
+        if (!token){
+          finish();
+          setPackageMsg("Phiên đăng nhập đã hết hạn. Anh/chị đăng nhập lại rồi gửi đăng ký gói nhé.", false);
+          return null;
+        }
+        return packagesApi({
+          action: "request",
+          package: currentPackage,
+          fullName: fullName,
+          name: fullName,
+          phone: phone,
+          schoolClass: schoolClass,
+          school: schoolClass,
+          note: note
+        }, token);
+      }).then(function(res){
+        if (!res) return;
+        finish();
+        if (res.status >= 200 && res.status < 300 && !(res.data && res.data.ok === false)){
+          localPackageOverride = { status: "pending", pkg: currentPackage, reason: "" };
+          renderPackageStatus();
+          setPackageMsg("Đã gửi đăng ký, chờ quản trị duyệt. Quản trị sẽ liên hệ theo số điện thoại " + phone + " để xác nhận — chưa cần thanh toán online. Trạng thái gói xem trong hộp tài khoản.", true);
+          toast("Đã gửi đăng ký, chờ quản trị duyệt.");
+        } else {
+          setPackageMsg(serverErrorText(res.data, "Máy chủ chưa nhận được đăng ký gói. Anh/chị thử lại nhé."), false);
+        }
+      }).catch(function(){
+        finish();
+        setPackageMsg("Không gọi được máy chủ đăng ký gói (/api/packages). Anh/chị kiểm tra mạng rồi thử lại.", false);
+      });
+    });
     function initAuth(){
       renderAuth();
       if (!sb){ setAuthMsg("Không tải được thư viện đăng nhập (cần có mạng). Em vẫn học ở chế độ Khách được, tải lại trang khi có mạng để đăng nhập.", false); return; }
@@ -2536,9 +2867,182 @@
         setAdminMsg("adminDashMsg", "Không gọi được máy chủ quản trị (/api/admin). Anh kiểm tra mạng rồi bấm Làm mới.", false);
       });
     }
+    /* --- Yêu cầu đăng ký gói: POST /api/packages kèm token admin hiện tại --- */
+    var adminPkgRequests = [];
+    var adminPendingReject = null; /* {id, label} */
+    var adminPkgBusy = false;
+    function adminPkgField(req, keys){
+      for (var i = 0; i < keys.length; i++){
+        var v = req ? req[keys[i]] : null;
+        if (v !== null && v !== undefined && String(v).trim() !== "") return String(v).trim();
+      }
+      return "";
+    }
+    function adminRenderPkgRequests(){
+      var list = $("adminPkgList");
+      list.innerHTML = "";
+      $("adminPkgsTitle").textContent = "Yêu cầu đăng ký gói" + (adminPkgRequests.length ? " (" + adminPkgRequests.length + " chờ duyệt)" : "");
+      $("adminPkgEmpty").hidden = adminPkgRequests.length > 0;
+      adminPkgRequests.forEach(function(req){
+        var id = adminPkgField(req, ["id", "requestId", "request_id"]);
+        var fullName = adminPkgField(req, ["fullName", "name", "full_name"]) || "—";
+        var phone = adminPkgField(req, ["phone", "phoneNumber", "phone_number"]);
+        var pkg = adminPkgField(req, ["package", "plan", "package_type"]).toLowerCase();
+        var schoolClass = adminPkgField(req, ["schoolClass", "school_class", "school"]);
+        var note = adminPkgField(req, ["note", "notes"]);
+        var username = adminPkgField(req, ["username", "userName", "account"]);
+        var created = adminPkgField(req, ["createdAt", "created_at", "submittedAt", "submitted_at", "date"]);
+
+        var card = document.createElement("article");
+        card.className = "admin-pkg-card";
+        var top = document.createElement("div"); top.className = "admin-pkg-top";
+        var nm = document.createElement("span"); nm.className = "admin-pkg-name"; nm.textContent = fullName;
+        var badge = document.createElement("span");
+        badge.className = "admin-pkg-badge" + (pkg === "school" ? " school" : "");
+        badge.textContent = packageLabel(pkg) || pkg || "Gói đăng ký";
+        top.appendChild(nm); top.appendChild(badge);
+        card.appendChild(top);
+
+        var meta = document.createElement("div"); meta.className = "admin-pkg-meta";
+        function metaItem(label, value, isPhone){
+          var d = document.createElement("div");
+          var k = document.createElement("span"); k.className = "k"; k.textContent = label;
+          d.appendChild(k);
+          if (isPhone && value){
+            var a = document.createElement("a");
+            a.href = "tel:" + value.replace(/[^0-9+]/g, "");
+            a.textContent = value;
+            d.appendChild(a);
+          } else {
+            d.appendChild(document.createTextNode(value || "—"));
+          }
+          meta.appendChild(d);
+        }
+        metaItem("Số điện thoại", phone, true);
+        metaItem("Tên đăng nhập", username);
+        metaItem("Trường / lớp", schoolClass);
+        metaItem("Ngày gửi", created ? adminFmtDate(created) : "");
+        metaItem("Ghi chú", note);
+        card.appendChild(meta);
+
+        var row = document.createElement("div"); row.className = "btn-row";
+        var approveBtn = document.createElement("button");
+        approveBtn.type = "button"; approveBtn.className = "btn small"; approveBtn.textContent = "Duyệt";
+        approveBtn.setAttribute("data-pkg-approve", id);
+        approveBtn.setAttribute("data-pkg-label", fullName + " — " + (packageLabel(pkg) || pkg));
+        var rejectBtn = document.createElement("button");
+        rejectBtn.type = "button"; rejectBtn.className = "btn danger-outline small"; rejectBtn.textContent = "Từ chối";
+        rejectBtn.setAttribute("data-pkg-reject", id);
+        rejectBtn.setAttribute("data-pkg-label", fullName + " — " + (packageLabel(pkg) || pkg));
+        row.appendChild(approveBtn); row.appendChild(rejectBtn);
+        card.appendChild(row);
+        list.appendChild(card);
+      });
+    }
+    function adminLoadPkgRequests(keepMsg){
+      if (!adminToken()) return;
+      if (!keepMsg) setAdminMsg("adminPkgMsg", "Đang tải yêu cầu đăng ký gói…", true);
+      packagesApi({ action: "list" }, adminToken()).then(function(res){
+        if (res.status === 401){ adminSessionExpired(serverErrorText(res.data, "")); return; }
+        var arr = null;
+        if (res.data){
+          if (Array.isArray(res.data.requests)) arr = res.data.requests;
+          else if (Array.isArray(res.data.pending)) arr = res.data.pending;
+          else if (Array.isArray(res.data.items)) arr = res.data.items;
+          else if (Array.isArray(res.data.data)) arr = res.data.data;
+        }
+        if (!arr){
+          setAdminMsg("adminPkgMsg", serverErrorText(res.data, "Máy chủ chưa trả về danh sách yêu cầu đăng ký gói."), false);
+          return;
+        }
+        /* Chỉ hiện yêu cầu chờ duyệt nếu máy chủ trả kèm trạng thái */
+        adminPkgRequests = arr.filter(function(req){
+          var st = normPackageStatus(adminPkgField(req, ["status", "package_status", "request_status"]));
+          return !st || st === "pending";
+        });
+        if (!keepMsg) setAdminMsg("adminPkgMsg", "", true);
+        adminRenderPkgRequests();
+      }).catch(function(){
+        setAdminMsg("adminPkgMsg", "Không gọi được máy chủ đăng ký gói (/api/packages). Anh kiểm tra mạng rồi bấm Làm mới yêu cầu.", false);
+      });
+    }
+    function adminPkgAction(body, successText, done){
+      if (adminPkgBusy) return;
+      adminPkgBusy = true;
+      packagesApi(body, adminToken()).then(function(res){
+        adminPkgBusy = false;
+        if (done) done();
+        if (res.status === 401){ adminSessionExpired(serverErrorText(res.data, "")); return; }
+        if (res.status >= 200 && res.status < 300 && !(res.data && res.data.ok === false)){
+          setAdminMsg("adminPkgMsg", serverErrorText(res.data, successText), true);
+          toast(successText);
+          adminLoadPkgRequests(true);
+        } else {
+          setAdminMsg("adminPkgMsg", serverErrorText(res.data, "Máy chủ chưa xử lý được yêu cầu này. Anh thử lại nhé."), false);
+        }
+      }).catch(function(){
+        adminPkgBusy = false;
+        if (done) done();
+        setAdminMsg("adminPkgMsg", "Không gọi được máy chủ đăng ký gói (/api/packages). Anh kiểm tra mạng rồi thử lại.", false);
+      });
+    }
+    $("adminPkgList").addEventListener("click", function(e){
+      var approveBtn = e.target && e.target.closest ? e.target.closest("[data-pkg-approve]") : null;
+      var rejectBtn = e.target && e.target.closest ? e.target.closest("[data-pkg-reject]") : null;
+      if (approveBtn){
+        var id = approveBtn.getAttribute("data-pkg-approve");
+        var label = approveBtn.getAttribute("data-pkg-label") || "";
+        approveBtn.disabled = true; approveBtn.textContent = "Đang duyệt…";
+        setAdminMsg("adminPkgMsg", "Đang duyệt yêu cầu của " + label + "…", true);
+        adminPkgAction({ action: "approve", requestId: id, id: id },
+          "Đã duyệt yêu cầu đăng ký gói của " + label + ".",
+          function(){ approveBtn.disabled = false; approveBtn.textContent = "Duyệt"; });
+      } else if (rejectBtn){
+        adminPendingReject = {
+          id: rejectBtn.getAttribute("data-pkg-reject"),
+          label: rejectBtn.getAttribute("data-pkg-label") || ""
+        };
+        $("adminRejectText").textContent = "Anh sắp từ chối yêu cầu đăng ký gói của " + adminPendingReject.label + ". Lý do anh ghi sẽ hiện trong hộp tài khoản của người đăng ký.";
+        $("adminRejectReason").value = "";
+        setAdminMsg("adminRejectMsg", "", true);
+        $("adminRejectModal").classList.add("show");
+        $("adminRejectReason").focus();
+      }
+    });
+    $("adminPkgRefreshBtn").addEventListener("click", function(){ adminLoadPkgRequests(false); });
+    $("adminRejectCancel").addEventListener("click", function(){
+      adminPendingReject = null;
+      $("adminRejectModal").classList.remove("show");
+    });
+    $("adminRejectModal").addEventListener("click", function(e){
+      if (e.target === this){ adminPendingReject = null; this.classList.remove("show"); }
+    });
+    document.addEventListener("keydown", function(e){
+      if (e.key === "Escape"){ adminPendingReject = null; $("adminRejectModal").classList.remove("show"); }
+    });
+    $("adminRejectConfirm").addEventListener("click", function(){
+      if (!adminPendingReject) return;
+      var reason = $("adminRejectReason").value.trim();
+      if (!reason){
+        setAdminMsg("adminRejectMsg", "Anh ghi lý do từ chối nhé — người đăng ký sẽ thấy lý do này.", false);
+        $("adminRejectReason").focus();
+        return;
+      }
+      var target = adminPendingReject;
+      var btn = this; btn.disabled = true; btn.textContent = "Đang từ chối…";
+      setAdminMsg("adminPkgMsg", "Đang từ chối yêu cầu của " + target.label + "…", true);
+      adminPkgAction({ action: "reject", requestId: target.id, id: target.id, reason: reason },
+        "Đã từ chối yêu cầu đăng ký gói của " + target.label + ".",
+        function(){
+          btn.disabled = false; btn.textContent = "Từ chối yêu cầu này";
+          adminPendingReject = null;
+          $("adminRejectModal").classList.remove("show");
+        });
+    });
     function adminEnterDash(){
       adminShowDash();
       adminLoadList();
+      adminLoadPkgRequests(false);
     }
     /* --- Mở / đóng cổng --- */
     $("adminOpenBtn").addEventListener("click", function(){
@@ -2618,10 +3122,12 @@
     /* --- Bảng quản trị: tìm kiếm, lọc, làm mới, đăng xuất --- */
     $("adminSearch").addEventListener("input", adminRenderTable);
     $("adminGradeFilter").addEventListener("change", adminRenderTable);
-    $("adminRefreshBtn").addEventListener("click", adminLoadList);
+    $("adminRefreshBtn").addEventListener("click", function(){ adminLoadList(); adminLoadPkgRequests(false); });
     $("adminLogoutBtn").addEventListener("click", function(){
       adminClearToken();
       adminStudents = [];
+      adminPkgRequests = []; adminPendingReject = null;
+      adminRenderPkgRequests();
       $("adminLoginPassword").value = "";
       adminShowLogin("Đã đăng xuất quản trị. Phiên quản trị trên trình duyệt này đã được xoá.", true);
       toast("Đã đăng xuất quản trị.");
