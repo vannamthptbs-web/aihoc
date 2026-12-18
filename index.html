@@ -62,6 +62,9 @@
       .topbar{display:flex;justify-content:flex-end;align-items:center;gap:8px;flex-wrap:wrap;padding-top:14px}
       .plans-menu-btn{display:inline-flex;align-items:center;border:2px solid var(--amber);background:var(--amber-soft);color:var(--ink);border-radius:999px;padding:8px 16px;font-weight:700;font-size:14px;min-height:42px;text-decoration:none;white-space:nowrap}
       .plans-menu-btn:hover{border-color:var(--teal);background:var(--teal-soft)}
+      .hdsd-menu-btn{display:inline-flex;align-items:center;justify-content:center;border:2px solid #C40000;background:#E60000;color:#fff;border-radius:999px;padding:8px 18px;font-weight:800;font-size:14.5px;letter-spacing:.04em;min-height:42px;text-decoration:none;white-space:nowrap;box-shadow:0 6px 16px rgba(230,0,0,.35)}
+      .hdsd-menu-btn:hover{background:#C40000;border-color:#A30000;color:#fff}
+      .hdsd-menu-btn:active{background:#A30000}
       .account-btn{border:2px solid var(--teal);background:var(--surface);color:var(--teal-dark);border-radius:999px;padding:8px 16px;font-weight:700;font-size:14px;min-height:42px;box-shadow:var(--shadow);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
       .account-btn:hover{background:var(--teal-soft)}
       .auth-box{background:var(--surface);color:var(--ink);border-radius:var(--r-lg);border:2px solid var(--teal);max-width:620px;width:100%;max-height:calc(100vh - 32px);overflow-y:auto;padding:22px;box-shadow:var(--shadow);position:relative}
@@ -257,6 +260,28 @@
       @media (max-width:560px){.commit-grid{grid-template-columns:1fr}.plans-menu-btn,.account-btn{font-size:13.5px;padding:8px 13px}}
       .plans-register-note{text-align:center;color:var(--muted);font-size:14.5px;margin:20px auto 0;max-width:720px}
       .plans-register-note strong{color:var(--teal-dark)}
+      /* ---------- HƯỚNG DẪN SỬ DỤNG (HDSD) ---------- */
+      .guide{margin-top:44px;scroll-margin-top:18px}
+      .guide-head{max-width:760px;margin:0 auto 22px;text-align:center}
+      .guide-head h2{font-size:clamp(26px,3.6vw,36px);font-weight:800}
+      .guide-head p{color:var(--muted);font-size:16px;margin:12px 0 0}
+      .guide-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+      .guide-card{background:var(--surface);border:2px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:24px 22px}
+      .guide-card h3{font-size:21px;margin-bottom:16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+      .guide-badge{display:inline-flex;align-items:center;border-radius:999px;padding:4px 13px;font-size:13px;font-weight:800;font-family:"Baloo 2",sans-serif}
+      .guide-badge.student{background:var(--teal-soft);color:var(--teal-dark);border:1.5px solid var(--teal)}
+      .guide-badge.teacher{background:var(--amber-soft);color:var(--ink);border:1.5px solid var(--amber)}
+      .guide-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:13px;counter-reset:guide-step}
+      .guide-steps li{display:flex;gap:12px;align-items:flex-start;font-size:15px}
+      .guide-steps li::before{counter-increment:guide-step;content:counter(guide-step);flex:none;width:28px;height:28px;border-radius:50%;background:var(--teal);color:#fff;font-weight:800;font-size:14px;font-family:"Baloo 2",sans-serif;display:flex;align-items:center;justify-content:center;margin-top:1px}
+      @media (prefers-color-scheme: dark){.guide-steps li::before{color:#0C1F19}}
+      .guide-card.teacher .guide-steps li::before{background:var(--amber)}
+      @media (prefers-color-scheme: dark){.guide-card.teacher .guide-steps li::before{color:#2A1D03}}
+      .guide-steps strong{color:var(--teal-dark)}
+      .guide-card.teacher .guide-steps strong{color:var(--ink)}
+      .guide-steps a{color:var(--teal-dark);font-weight:700;text-underline-offset:3px}
+      @media (max-width:860px){.guide-grid{grid-template-columns:1fr;max-width:560px;margin:0 auto}}
+      @media (max-width:560px){.guide-card{padding:20px 17px}.hdsd-menu-btn{font-size:13.5px;padding:8px 14px}}
       /* ---------- FORM ĐĂNG KÝ GÓI + TRẠNG THÁI GÓI ---------- */
       .pkg-box{background:var(--surface);color:var(--ink);border-radius:var(--r-lg);border:2px solid var(--amber);max-width:560px;width:100%;max-height:calc(100vh - 32px);overflow-y:auto;padding:22px;box-shadow:var(--shadow);position:relative}
       .pkg-box h3{font-size:21px;padding-right:46px;margin-bottom:4px}
@@ -377,6 +402,7 @@
       <!-- NÚT TÀI KHOẢN NHỎ Ở GÓC TRÊN BÊN PHẢI -->
       <div class="topbar">
         <a class="plans-menu-btn" href="#cac-goi-dang-ky">Các gói đăng ký</a>
+        <a class="hdsd-menu-btn" href="#huong-dan-su-dung" aria-label="Hướng dẫn sử dụng">HDSD</a>
         <button class="account-btn" id="accountBtn" type="button">Đăng nhập / Đăng ký</button>
       </div>
       <!-- HERO -->
@@ -645,6 +671,39 @@
             <li>Không bán đáp án, bài giải sẵn hoặc dịch vụ làm bài hộ</li>
             <li>Không dùng cơ chế gây nghiện, xếp hạng công khai làm học sinh xấu hổ</li>
           </ul>
+        </div>
+      </section>
+
+      <!-- HƯỚNG DẪN SỬ DỤNG -->
+      <section class="guide" id="huong-dan-su-dung" aria-labelledby="guideTitle">
+        <div class="guide-head">
+          <h2 id="guideTitle">Hướng dẫn sử dụng</h2>
+          <p>Bạn Sóc chỉ gợi ý từng nấc để em tự làm ra kết quả. Làm đúng thứ tự dưới đây là học được ngay.</p>
+        </div>
+        <div class="guide-grid">
+          <article class="guide-card">
+            <h3><span class="guide-badge student">Học sinh</span> Dành cho học sinh</h3>
+            <ol class="guide-steps">
+              <li><span><strong>Chọn lớp</strong> em đang học ở mục 1 phía trên.</span></li>
+              <li><span><strong>Chọn môn</strong> em muốn học hôm nay ở mục 2.</span></li>
+              <li><span><strong>Nhập câu hỏi</strong> hoặc bài tập vào ô “Hỏi gia sư”, rồi bấm gửi.</span></li>
+              <li><span><strong>Tự thử làm và nộp bài</strong> ở ô “Đến lượt em làm” — ghi một số hay một từ cũng được, sai cũng không sao.</span></li>
+              <li><span>Khi bí, bấm <strong>“Cho em gợi ý tiếp”</strong> để nhận gợi ý nấc tiếp theo.</span></li>
+              <li><span><strong>“Xem lời giải”</strong> chỉ mở sau khi em đã thử làm — để em tự nghĩ trước, không chép đáp án.</span></li>
+              <li><span>Làm <strong>trắc nghiệm</strong> và <strong>ôn bài</strong> theo đúng lớp, môn đã chọn ở các thẻ phía trên.</span></li>
+              <li><span><strong>Đăng ký tài khoản</strong> bằng nút ở góc trên trang để lưu XP và tiến bộ, học tiếp trên máy khác.</span></li>
+              <li><span>Muốn nâng cấp, xem <a href="#cac-goi-dang-ky">Các gói đăng ký</a> và bấm đăng ký gói phù hợp.</span></li>
+            </ol>
+          </article>
+          <article class="guide-card teacher">
+            <h3><span class="guide-badge teacher">Giáo viên · Phụ huynh</span> Dành cho giáo viên và phụ huynh</h3>
+            <ol class="guide-steps">
+              <li><span><strong>Giới thiệu học sinh chọn đúng lớp và môn</strong> trước khi hỏi, để gia sư dạy đúng chương trình và độ tuổi.</span></li>
+              <li><span><strong>Theo dõi tiến bộ</strong> của học sinh trong hồ sơ: XP, chuỗi ngày học, tỉ lệ làm đúng và môn còn yếu.</span></li>
+              <li><span><strong>Đăng ký gói</strong> tại <a href="#cac-goi-dang-ky">Các gói đăng ký</a>: Gói gia đình cho con, hoặc Gói lớp học / nhà trường cho lớp — gửi yêu cầu rồi chờ quản trị duyệt, chưa cần thanh toán online.</span></li>
+              <li><span><strong>Quản trị</strong> đăng nhập cổng <strong>Quản trị</strong> ở chân trang để xem danh sách học sinh và duyệt hoặc từ chối yêu cầu đăng ký gói.</span></li>
+            </ol>
+          </article>
         </div>
       </section>
 
@@ -1172,9 +1231,17 @@
     function diffLabel(){ return state.difficulty === "easy" ? "Dễ hơn một chút" : (state.difficulty === "hard" ? "Thử thách hơn" : "Tự chỉnh theo sức em"); }
     function styleLabel(){ return state.style === "example" ? "Xem ví dụ mẫu trước" : (state.style === "concise" ? "Gợi ý ngắn gọn" : "Hỏi từng câu nhỏ"); }
     function greetName(){ return state.name ? state.name : "em"; }
-    /* ================= PHÂN TÍCH BÀI TOÁN ================= */
+    /* ================= PHÂN TÍCH BÀI TOÁN =================
+       NGUYÊN TẮC AN TOÀN (anh Nam chốt 18/12/2026): chỉ vẽ hình tự động và
+       chỉ chấm dự phòng khi phân tích chắc chắn 100%. Mọi con số trong đề
+       phải được "kê khai" đúng vai trò (số đo gắn với đại lượng, tử/mẫu của
+       phân số quan hệ, phần trăm, hiệu, số lần gấp, chu vi/diện tích cho
+       trước...). Còn bất kỳ con số nào không kê khai được — số lớp, số câu,
+       năm, phân số không liên quan, dữ kiện phụ — thì KHÔNG đoán: trả null
+       để gia sư AI hướng dẫn, và hình chỉ vẽ khi AI gắn thẻ đúng số đã kiểm
+       chứng với đề. Đại lượng phải tìm luôn ghi dấu "?" trên hình. */
     function numsIn(text){
-      var m = text.replace(",", ".").match(/\d+(?:\.\d+)?/g);
+      var m = String(text || "").replace(",", ".").match(/\d+(?:\.\d+)?/g);
       return m ? m.map(Number) : [];
     }
     function fmt(n){
@@ -1182,98 +1249,523 @@
       return String(Math.round(n * 1000) / 1000).replace(".", ",");
     }
     function unitIn(text){
-      var m = text.match(/\b(cm|mm|dm|km|m|kg|g|l|ml)\b/);
+      var m = String(text || "").match(/\b(cm|mm|dm|km|m)\b/);
       return m ? m[1] : "";
     }
+    /* Bóc nhãn không phải dữ kiện: "Bài 3:", "Câu 2.", "Em học lớp 5.", "năm 2026".
+       Chỉ bóc đúng các cụm nhãn này; số còn lại vẫn phải kê khai đầy đủ. */
+    function cleanProblemText(text){
+      var t = " " + String(text || "") + " ";
+      t = t.replace(/^\s*(?:bài|câu)\s*\d+\s*[:.)\-]\s*/i, " ");
+      t = t.replace(/\b(?:em\s+)?(?:đang\s+)?học\s+lớp\s*\d+\b/gi, " ");
+      t = t.replace(/\blớp\s*\d+\s*(?=[.,;:])/gi, " ");
+      t = t.replace(/\bnăm\s*(?:19|20)\d{2}\b/gi, " ");
+      return t.replace(/\s+/g, " ").trim();
+    }
+    function numTokens(text){
+      var out = [], re = /\d+(?:[.,]\d+)?/g, m;
+      while ((m = re.exec(text)) !== null){
+        out.push({ value: parseFloat(m[0].replace(",", ".")), start: m.index, end: m.index + m[0].length, raw: m[0] });
+      }
+      return out;
+    }
+    /* Mọi số trong đề đều nằm trong một khoảng đã kê khai [start,end) chưa? */
+    function allNumbersAccounted(text, spans){
+      var toks = numTokens(text);
+      for (var i = 0; i < toks.length; i++){
+        var ok = false;
+        for (var j = 0; j < spans.length; j++){
+          if (toks[i].start >= spans[j][0] && toks[i].end <= spans[j][1]){ ok = true; break; }
+        }
+        if (!ok) return false;
+      }
+      return true;
+    }
+    function findAllMatches(re, text){
+      var out = [], m;
+      re.lastIndex = 0;
+      while ((m = re.exec(text)) !== null){
+        out.push(m);
+        if (m.index === re.lastIndex) re.lastIndex++;
+      }
+      return out;
+    }
+    var NUMPAT = "(\\d+(?:[.,]\\d+)?)";
+    var UNITPAT = "(cm|mm|dm|km|m)?";
+    function toNum(s){ return parseFloat(String(s).replace(",", ".")); }
+    function nearEq(a, b){ return Math.abs(a - b) < 0.011; }
+
+    /* --- Hình chữ nhật: đọc số đo theo đúng vai trò, không lấy số đầu tiên --- */
+    function sideValueIn(text, side){
+      var re = new RegExp("chiều " + side + "\\s*(?:là|:|=)?\\s*(\\d+(?:[.,]\\d+)?)(?!\\s*/)", "i");
+      var m = String(text).match(re);
+      return m ? parseFloat(m[1].replace(",", ".")) : null;
+    }
+    function hasRectFractionRelation(text){
+      return /chiều (rộng|dài)\s*(?:là\s*)?bằng\s*\d+\s*\/\s*\d+/.test(String(text || "").toLowerCase());
+    }
+    /* Thu thập mọi dữ kiện hình chữ nhật kèm khoảng vị trí để kê khai số.
+       Trả null nếu dữ kiện mâu thuẫn nhau hoặc đơn vị độ dài không thống nhất. */
+    function collectRectFacts(low){
+      var facts = { explicit: {}, units: {}, spans: [], relation: null, givenP: null, givenA: null, unit: "" };
+      var sides = ["dài", "rộng"], i, ms, m;
+      for (i = 0; i < sides.length; i++){
+        var side = sides[i];
+        var patterns = [
+          new RegExp("(?<!hơn )(?<!kém )(?<!bằng )chiều " + side + "\\s*(?:là|:|=)\\s*" + NUMPAT + "\\s*" + UNITPAT + "(?!\\s*/)", "gi"),
+          new RegExp("(?<!hơn )(?<!kém )(?<!bằng )chiều " + side + "\\s+" + NUMPAT + "\\s*" + UNITPAT + "(?!\\s*/)", "gi"),
+          new RegExp("(?<!chiều)(?<!hơn chiều)(?<!kém chiều)(?:^|[,;\\s])" + side + "\\s+" + NUMPAT + "\\s*" + UNITPAT + "(?!\\s*/)", "gi")
+        ];
+        for (var p = 0; p < patterns.length; p++){
+          ms = findAllMatches(patterns[p], low);
+          for (var k = 0; k < ms.length; k++){
+            m = ms[k];
+            var val = toNum(m[1]);
+            if (!(val > 0)) return null;
+            if (facts.explicit[side] !== undefined && !nearEq(facts.explicit[side], val)) return null;
+            facts.explicit[side] = val;
+            if (m[2]) facts.units[m[2]] = 1;
+            facts.spans.push([m.index, m.index + m[0].length]);
+          }
+        }
+      }
+      /* Quan hệ phân số: chiều X bằng a/b chiều Y */
+      ms = findAllMatches(new RegExp("chiều (rộng|dài)\\s*(?:là\\s*)?bằng\\s*(\\d+)\\s*/\\s*(\\d+)\\s*(?:của\\s*)?chiều (rộng|dài)", "gi"), low);
+      if (ms.length > 1) return null;
+      if (ms.length === 1){
+        m = ms[0];
+        if (m[1] === m[4] || +m[3] === 0) return null;
+        facts.relation = { kind: "ratio", target: m[1], base: m[4], ratio: (+m[2]) / (+m[3]),
+          text: "bằng " + m[2] + "/" + m[3] + " chiều " + m[4], fracText: m[2] + "/" + m[3] };
+        facts.spans.push([m.index, m.index + m[0].length]);
+      }
+      /* Quan hệ phần trăm: chiều X bằng p% chiều Y */
+      if (!facts.relation){
+        ms = findAllMatches(new RegExp("chiều (rộng|dài)\\s*(?:là\\s*)?bằng\\s*" + NUMPAT + "\\s*%\\s*(?:của\\s*)?chiều (rộng|dài)", "gi"), low);
+        if (ms.length > 1) return null;
+        if (ms.length === 1){
+          m = ms[0];
+          if (m[1] === m[3] || !(toNum(m[2]) > 0)) return null;
+          facts.relation = { kind: "ratio", target: m[1], base: m[3], ratio: toNum(m[2]) / 100,
+            text: "bằng " + fmt(toNum(m[2])) + "% chiều " + m[3], fracText: fmt(toNum(m[2])) + "%" };
+          facts.spans.push([m.index, m.index + m[0].length]);
+        }
+      }
+      /* Quan hệ gấp: chiều X gấp k lần chiều Y / bằng k lần chiều Y */
+      if (!facts.relation){
+        ms = findAllMatches(new RegExp("chiều (rộng|dài)\\s*(?:gấp|bằng)\\s*" + NUMPAT + "\\s*lần\\s*(?:chiều )?(rộng|dài)", "gi"), low);
+        if (ms.length > 1) return null;
+        if (ms.length === 1){
+          m = ms[0];
+          if (m[1] === m[3] || !(toNum(m[2]) > 0)) return null;
+          facts.relation = { kind: "ratio", target: m[1], base: m[3], ratio: toNum(m[2]),
+            text: "gấp " + fmt(toNum(m[2])) + " lần chiều " + m[3], fracText: fmt(toNum(m[2])) + " lần" };
+          facts.spans.push([m.index, m.index + m[0].length]);
+        }
+      }
+      /* Quan hệ hơn/kém: chiều X hơn/kém chiều Y d đơn vị */
+      if (!facts.relation){
+        ms = findAllMatches(new RegExp("chiều (rộng|dài)\\s*(?:dài\\s*)?(hơn|kém|ngắn hơn)\\s*chiều (rộng|dài)\\s*" + NUMPAT + "\\s*" + UNITPAT, "gi"), low);
+        if (ms.length > 1) return null;
+        if (ms.length === 1){
+          m = ms[0];
+          if (m[1] === m[3] || !(toNum(m[4]) > 0)) return null;
+          var diff = (m[2] === "hơn") ? toNum(m[4]) : -toNum(m[4]);
+          facts.relation = { kind: "diff", target: m[1], base: m[3], diff: diff,
+            text: m[2] + " chiều " + m[3] + " " + fmt(toNum(m[4])) + (m[5] ? " " + m[5] : ""), fracText: null };
+          if (m[5]) facts.units[m[5]] = 1;
+          facts.spans.push([m.index, m.index + m[0].length]);
+        }
+      }
+      /* Chu vi / diện tích cho trước (bài ngược) — phải có "là/bằng/:" ngay sau */
+      ms = findAllMatches(new RegExp("chu vi\\s*(?:là|bằng|:)\\s*" + NUMPAT + "\\s*" + UNITPAT, "gi"), low);
+      if (ms.length > 1) return null;
+      if (ms.length === 1){
+        m = ms[0];
+        if (!(toNum(m[1]) > 0)) return null;
+        facts.givenP = toNum(m[1]);
+        if (m[2]) facts.units[m[2]] = 1;
+        facts.spans.push([m.index, m.index + m[0].length]);
+      }
+      ms = findAllMatches(new RegExp("diện tích\\s*(?:là|bằng|:)\\s*" + NUMPAT + "\\s*(cm|mm|dm|km|m)?\\s*(?:²|2)?", "gi"), low);
+      if (ms.length > 1) return null;
+      if (ms.length === 1){
+        m = ms[0];
+        if (!(toNum(m[1]) > 0)) return null;
+        facts.givenA = toNum(m[1]);
+        if (m[2]) facts.units[m[2]] = 1;
+        facts.spans.push([m.index, m.index + m[0].length]);
+      }
+      var unitKeys = Object.keys(facts.units);
+      if (unitKeys.length > 1) return null; /* trộn cm với m: không tự đổi, để AI hướng dẫn */
+      facts.unit = unitKeys.length ? unitKeys[0] : "";
+      return facts;
+    }
+    /* Giải hai cạnh từ dữ kiện đã kê khai. unknownSide là cạnh học sinh phải
+       tự tính (ghi "?"); knownSide/known cho chú thích; relationText mô tả
+       quan hệ. Không đủ dữ kiện chắc chắn thì null. */
+    function solveRectDims(low){
+      var f = collectRectFacts(low);
+      if (!f) return null;
+      if (!allNumbersAccounted(low, f.spans)) return null;
+      var L = f.explicit["dài"], W = f.explicit["rộng"];
+      var dims = { unknownSide: null, knownSide: null, known: null, fracText: null, relationText: null, unit: f.unit, givenP: f.givenP, givenA: f.givenA };
+      function relationValue(rel, baseVal){
+        return rel.kind === "ratio" ? baseVal * rel.ratio : baseVal + rel.diff;
+      }
+      if (L !== undefined && W !== undefined){
+        if (f.relation){
+          var baseVal = f.relation.base === "dài" ? L : W;
+          var targetVal = f.relation.target === "dài" ? L : W;
+          if (!nearEq(relationValue(f.relation, baseVal), targetVal)) return null;
+        }
+        if (f.givenP !== null && !nearEq((L + W) * 2, f.givenP)) return null;
+        if (f.givenA !== null && !nearEq(L * W, f.givenA)) return null;
+        dims.L = L; dims.W = W;
+        return dims;
+      }
+      if ((L !== undefined) !== (W !== undefined)){
+        var knownSide = L !== undefined ? "dài" : "rộng";
+        var knownVal = L !== undefined ? L : W;
+        var unknownSide = knownSide === "dài" ? "rộng" : "dài";
+        var unknownVal = null, relText = null, fracText = null;
+        if (f.relation && f.relation.target === unknownSide && f.relation.base === knownSide){
+          unknownVal = relationValue(f.relation, knownVal);
+          relText = f.relation.text; fracText = f.relation.fracText;
+        } else if (f.relation && f.relation.target === knownSide && f.relation.base === unknownSide){
+          unknownVal = f.relation.kind === "ratio"
+            ? (f.relation.ratio !== 0 ? knownVal / f.relation.ratio : null)
+            : knownVal - f.relation.diff;
+          relText = "suy từ quan hệ chiều " + knownSide + " " + f.relation.text;
+          fracText = f.relation.fracText;
+        } else if (f.givenP !== null){
+          unknownVal = f.givenP / 2 - knownVal;
+          relText = "suy từ chu vi " + fmt(f.givenP) + (f.unit ? " " + f.unit : "");
+        } else if (f.givenA !== null){
+          unknownVal = f.givenA / knownVal;
+          relText = "suy từ diện tích " + fmt(f.givenA) + (f.unit ? " " + f.unit + "²" : "");
+        }
+        if (unknownVal === null || !(unknownVal > 0)) return null;
+        if (f.givenP !== null && f.relation && !nearEq((knownVal + unknownVal) * 2, f.givenP)) return null;
+        if (f.givenA !== null && f.relation && !nearEq(knownVal * unknownVal, f.givenA)) return null;
+        dims.L = knownSide === "dài" ? knownVal : unknownVal;
+        dims.W = knownSide === "rộng" ? knownVal : unknownVal;
+        dims.unknownSide = unknownSide; dims.knownSide = knownSide; dims.known = knownVal;
+        dims.fracText = fracText; dims.relationText = relText;
+        return dims;
+      }
+      return null; /* chỉ có quan hệ hoặc chỉ có chu vi/diện tích: chưa đủ chắc */
+    }
+    function rectDims(text){
+      var low = cleanProblemText(text).toLowerCase();
+      if (!/chữ nhật/.test(low) && !/chiều (dài|rộng)/.test(low)) return null;
+      return solveRectDims(low);
+    }
+    function rectFigureSpec(dims){
+      if (!dims || !(dims.L > 0) || !(dims.W > 0) || dims.L > 500 || dims.W > 500) return null;
+      var cap = dims.unknownSide
+        ? "Hình chữ nhật — chiều " + dims.knownSide + " " + fmt(dims.known) + (dims.unit ? " " + dims.unit : "") +
+          ", chiều " + dims.unknownSide + " " + (dims.relationText || "") + " (ghi dấu ? để em tự tính)."
+        : "Hình chữ nhật — chiều dài " + fmt(dims.L) + (dims.unit ? " " + dims.unit : "") +
+          ", chiều rộng " + fmt(dims.W) + (dims.unit ? " " + dims.unit : "") + ".";
+      return { type: "rect", a: dims.L, b: dims.W,
+        aLabel: dims.unknownSide === "dài" ? "?" : null,
+        bLabel: dims.unknownSide === "rộng" ? "?" : null,
+        unknownSide: dims.unknownSide || null, fracText: dims.fracText || null,
+        knownSide: dims.knownSide || null, caption: cap };
+    }
+
+    /* --- Hình vuông / tam giác / tròn: cùng nguyên tắc kê khai số --- */
+    function collectSimpleFacts(low, patterns){
+      var facts = { values: {}, units: {}, spans: [] };
+      patterns.forEach(function(p){
+        var ms = findAllMatches(p.re, low);
+        ms.forEach(function(m){
+          var val = toNum(m[p.numGroup]);
+          if (!(val > 0)) facts.conflict = true;
+          if (facts.values[p.key] !== undefined && !nearEq(facts.values[p.key], val)) facts.conflict = true;
+          facts.values[p.key] = val;
+          var u = p.unitGroup ? m[p.unitGroup] : null;
+          if (u) facts.units[u] = 1;
+          facts.spans.push([m.index, m.index + m[0].length]);
+        });
+      });
+      if (facts.conflict) return null;
+      var keys = Object.keys(facts.units);
+      if (keys.length > 1) return null;
+      facts.unit = keys.length ? keys[0] : "";
+      if (!allNumbersAccounted(low, facts.spans)) return null;
+      return facts;
+    }
+    function givenMeasurePatterns(){
+      return [
+        { key: "givenP", numGroup: 1, unitGroup: 2, re: new RegExp("chu vi\\s*(?:là|bằng|:)\\s*" + NUMPAT + "\\s*" + UNITPAT, "gi") },
+        { key: "givenA", numGroup: 1, unitGroup: 2, re: new RegExp("diện tích\\s*(?:là|bằng|:)\\s*" + NUMPAT + "\\s*(cm|mm|dm|km|m)?\\s*(?:²|2)?", "gi") }
+      ];
+    }
+    function solveSquare(low){
+      var f = collectSimpleFacts(low, [
+        { key: "side", numGroup: 1, unitGroup: 2, re: new RegExp("cạnh\\s*(?:là|:|=)?\\s*" + NUMPAT + "\\s*" + UNITPAT, "gi") }
+      ].concat(givenMeasurePatterns()));
+      if (!f) return null;
+      var side = f.values.side, unknown = false, relText = null;
+      if (side === undefined && f.values.givenP !== undefined){ side = f.values.givenP / 4; unknown = true; relText = "suy từ chu vi " + fmt(f.values.givenP) + (f.unit ? " " + f.unit : ""); }
+      if (side === undefined && f.values.givenA !== undefined){ side = Math.sqrt(f.values.givenA); unknown = true; relText = "suy từ diện tích " + fmt(f.values.givenA) + (f.unit ? " " + f.unit + "²" : ""); }
+      if (!(side > 0)) return null;
+      if (f.values.side !== undefined && f.values.givenP !== undefined && !nearEq(side * 4, f.values.givenP)) return null;
+      if (f.values.side !== undefined && f.values.givenA !== undefined && !nearEq(side * side, f.values.givenA)) return null;
+      return { side: side, unknown: unknown, unit: f.unit, givenP: f.values.givenP, givenA: f.values.givenA,
+        figure: { type: "square", a: side, aLabel: unknown ? "?" : null,
+          caption: unknown ? "Hình vuông — cạnh " + relText + " (ghi dấu ? để em tự tính)."
+                           : "Hình vuông — cạnh " + fmt(side) + (f.unit ? " " + f.unit : "") + ", cả bốn cạnh bằng nhau." } };
+    }
+    function solveTriangle(low){
+      var f = collectSimpleFacts(low, [
+        { key: "base", numGroup: 1, unitGroup: 2, re: new RegExp("(?:cạnh\\s*)?đáy\\s*(?:là|:|=)?\\s*" + NUMPAT + "\\s*" + UNITPAT, "gi") },
+        { key: "height", numGroup: 1, unitGroup: 2, re: new RegExp("chiều cao\\s*(?:là|:|=)?\\s*" + NUMPAT + "\\s*" + UNITPAT, "gi") }
+      ].concat(givenMeasurePatterns()));
+      if (!f) return null;
+      var base = f.values.base, height = f.values.height, unknownBase = false, unknownHeight = false, relText = null;
+      if (base !== undefined && height === undefined && f.values.givenA !== undefined){
+        height = f.values.givenA * 2 / base; unknownHeight = true;
+        relText = "chiều cao suy từ diện tích " + fmt(f.values.givenA) + (f.unit ? " " + f.unit + "²" : "");
+      }
+      if (height !== undefined && base === undefined && f.values.givenA !== undefined){
+        base = f.values.givenA * 2 / height; unknownBase = true;
+        relText = "đáy suy từ diện tích " + fmt(f.values.givenA) + (f.unit ? " " + f.unit + "²" : "");
+      }
+      if (!(base > 0) || !(height > 0)) return null;
+      if (f.values.base !== undefined && f.values.height !== undefined && f.values.givenA !== undefined &&
+          !nearEq(base * height / 2, f.values.givenA)) return null;
+      return { base: base, height: height, unit: f.unit, givenA: f.values.givenA,
+        figure: { type: "tam", a: base, b: height,
+          aLabel: unknownBase ? "?" : null, bLabel: unknownHeight ? "?" : null,
+          caption: relText ? "Hình tam giác — " + relText + " (ghi dấu ? để em tự tính)."
+                           : "Hình tam giác — đáy " + fmt(base) + (f.unit ? " " + f.unit : "") + ", chiều cao " + fmt(height) + (f.unit ? " " + f.unit : "") + "." } };
+    }
+    function solveCircle(low){
+      var f = collectSimpleFacts(low, [
+        { key: "radius", numGroup: 1, unitGroup: 2, re: new RegExp("bán kính\\s*(?:là|:|=)?\\s*" + NUMPAT + "\\s*" + UNITPAT, "gi") },
+        { key: "diameter", numGroup: 1, unitGroup: 2, re: new RegExp("đường kính\\s*(?:là|:|=)?\\s*" + NUMPAT + "\\s*" + UNITPAT, "gi") }
+      ].concat(givenMeasurePatterns()));
+      if (!f) return null;
+      var r = f.values.radius, unknown = false, relText = null;
+      if (r === undefined && f.values.diameter !== undefined){ r = f.values.diameter / 2; unknown = true; relText = "suy từ đường kính " + fmt(f.values.diameter) + (f.unit ? " " + f.unit : ""); }
+      if (r === undefined && f.values.givenP !== undefined){ r = f.values.givenP / (2 * 3.14); unknown = true; relText = "suy từ chu vi " + fmt(f.values.givenP) + (f.unit ? " " + f.unit : ""); }
+      if (r === undefined && f.values.givenA !== undefined){ r = Math.sqrt(f.values.givenA / 3.14); unknown = true; relText = "suy từ diện tích " + fmt(f.values.givenA) + (f.unit ? " " + f.unit + "²" : ""); }
+      if (!(r > 0)) return null;
+      if (f.values.radius !== undefined && f.values.diameter !== undefined && !nearEq(r * 2, f.values.diameter)) return null;
+      return { radius: r, diameter: r * 2, unknown: unknown, unit: f.unit, givenP: f.values.givenP, givenA: f.values.givenA,
+        figure: { type: "circle", a: r, aLabel: unknown ? "?" : null,
+          caption: unknown ? "Hình tròn — bán kính " + relText + " (ghi dấu ? để em tự tính)."
+                           : "Hình tròn — bán kính r = " + fmt(r) + (f.unit ? " " + f.unit : "") + "." } };
+    }
+
     function parseProblem(text){
-      var low = text.toLowerCase(), ns = numsIn(text), u = unitIn(text);
-      var frac = text.match(/(\d+)\s*\/\s*(\d+)\s*\+\s*(\d+)\s*\/\s*(\d+)/);
+      var cleaned = cleanProblemText(text);
+      var low = cleaned.toLowerCase();
+      var askP = /(?:tính|tìm|hỏi)\s+chu vi|chu vi[^.?!]{0,40}(?:bao nhiêu|\?)/.test(low);
+      var askA = /(?:tính|tìm|hỏi)\s+diện tích|diện tích[^.?!]{0,40}(?:bao nhiêu|\?)/.test(low);
+      /* Hỏi cả chu vi lẫn diện tích: một đáp án chấm dự phòng không đủ, để AI hướng dẫn */
+      var askBoth = ((askP && askA) || /chu vi\s+và\s+diện tích|diện tích\s+và\s+chu vi/.test(low)) && !/(?:chu vi|diện tích)\s*(?:là|bằng|:)\s*\d/.test(low);
+
+      /* --- Hình chữ nhật --- */
+      if (/chữ nhật/.test(low) && !askBoth){
+        var dims = solveRectDims(low);
+        if (dims){
+          var u = dims.unit, L = dims.L, W = dims.W;
+          var deriveHint = dims.unknownSide
+            ? "Trước tiên em cần tìm chiều " + dims.unknownSide + ": chiều " + dims.unknownSide + " " + dims.relationText + ". Em thử tính chiều " + dims.unknownSide + " trước nhé."
+            : null;
+          var deriveStep = dims.unknownSide
+            ? "Chiều " + dims.unknownSide + " = " + fmt(dims.unknownSide === "rộng" ? W : L) + (u ? " " + u : "") + " (" + dims.relationText + ")."
+            : null;
+          var askSide = null;
+          var sideAsk = low.match(/(?:tính|tìm)\s+chiều\s+(dài|rộng)/);
+          if (sideAsk && !askP && !askA) askSide = sideAsk[1];
+          if (askSide){
+            if (dims.unknownSide !== askSide) return null; /* cạnh đã cho sẵn, không phải bài tìm cạnh */
+            var sideVal = askSide === "rộng" ? W : L;
+            return { kind: "rectSide", topic: "Tìm chiều " + askSide + " hình chữ nhật", rectDims: dims,
+              answer: sideVal, answerText: fmt(sideVal) + (u ? " " + u : ""), figure: rectFigureSpec(dims),
+              hints: [deriveHint, "Chiều " + dims.knownSide + " là " + fmt(dims.known) + (u ? " " + u : "") + ", chiều " + askSide + " " + dims.relationText + ". Em áp dụng đúng quan hệ đó nhé."],
+              steps: [deriveStep] };
+          }
+          if (askA){
+            return { kind: "rectA", topic: "Diện tích hình chữ nhật", rectDims: dims, answer: L * W,
+              answerText: fmt(L * W) + (u ? " " + u + "²" : ""), figure: rectFigureSpec(dims),
+              hints: [deriveHint || "Diện tích đo phần mặt phẳng bên trong hình. Em nhớ cách tính diện tích hình chữ nhật không?",
+                      (dims.unknownSide ? "Tính xong chiều " + dims.unknownSide + ", " : "") + "diện tích = chiều dài × chiều rộng. Em thay số và tính nhé."],
+              steps: (deriveStep ? [deriveStep] : []).concat(["Diện tích = chiều dài × chiều rộng = " + fmt(L) + " × " + fmt(W) + " = " + fmt(L * W) + (u ? " " + u + "²" : "") + "."]),
+              similar: function(){ return "Một hình chữ nhật có chiều dài " + (L + 2) + (u ? " " + u : " cm") + ", chiều rộng " + (W + 1) + (u ? " " + u : " cm") + ". Tính diện tích hình chữ nhật đó."; } };
+          }
+          if (askP){
+            return { kind: "rectP", topic: "Chu vi hình chữ nhật", rectDims: dims, answer: (L + W) * 2,
+              answerText: fmt((L + W) * 2) + (u ? " " + u : ""), figure: rectFigureSpec(dims),
+              hints: [deriveHint || "Chu vi là tổng độ dài 4 cạnh xung quanh hình. Hình chữ nhật có mấy cặp cạnh bằng nhau?",
+                      (dims.unknownSide ? "Tính xong chiều " + dims.unknownSide + ", " : "") + "chu vi = (chiều dài + chiều rộng) × 2. Em thay số và tính nhé."],
+              steps: (deriveStep ? [deriveStep] : []).concat(["Chu vi = (chiều dài + chiều rộng) × 2 = (" + fmt(L) + " + " + fmt(W) + ") × 2 = " + fmt((L + W) * 2) + (u ? " " + u : "") + "."]),
+              similar: function(){ return "Một hình chữ nhật có chiều dài " + (L + 3) + (u ? " " + u : " cm") + ", chiều rộng " + (W + 2) + (u ? " " + u : " cm") + ". Tính chu vi hình chữ nhật đó."; } };
+          }
+        }
+        return null; /* hình chữ nhật mà không giải chắc được: không đoán, không chấm */
+      }
+      /* --- Hình vuông --- */
+      if (/vuông/.test(low) && !askBoth){
+        var sq = solveSquare(low);
+        if (sq){
+          var su = sq.unit;
+          if (/tìm cạnh|tính cạnh/.test(low) && !askP && !askA){
+            if (!sq.unknown) return null;
+            return { kind: "sqSide", topic: "Tìm cạnh hình vuông", answer: sq.side, answerText: fmt(sq.side) + (su ? " " + su : ""), figure: sq.figure,
+              hints: ["Cạnh hình vuông " + (sq.givenP !== undefined ? "bằng chu vi chia cho 4." : "là số nhân với chính nó bằng diện tích đã cho."), "Em áp dụng đúng quan hệ đó với số đã cho nhé."],
+              steps: ["Cạnh = " + fmt(sq.side) + (su ? " " + su : "") + "."] };
+          }
+          if (askA) return { kind: "sqA", topic: "Diện tích hình vuông", answer: sq.side * sq.side,
+            answerText: fmt(sq.side * sq.side) + (su ? " " + su + "²" : ""), figure: sq.figure,
+            hints: [sq.unknown ? "Trước tiên em tìm cạnh hình vuông từ dữ kiện đã cho nhé." : "Diện tích hình vuông bằng cạnh nhân với chính nó.", "Diện tích = cạnh × cạnh. Em thay số và tính nhé."],
+            steps: ["Cạnh = " + fmt(sq.side) + (su ? " " + su : "") + ".", "Diện tích = " + fmt(sq.side) + " × " + fmt(sq.side) + " = " + fmt(sq.side * sq.side) + (su ? " " + su + "²" : "") + "."] };
+          if (askP) return { kind: "sqP", topic: "Chu vi hình vuông", answer: sq.side * 4,
+            answerText: fmt(sq.side * 4) + (su ? " " + su : ""), figure: sq.figure,
+            hints: [sq.unknown ? "Trước tiên em tìm cạnh hình vuông từ dữ kiện đã cho nhé." : "Hình vuông có 4 cạnh bằng nhau. Chu vi là tổng cả 4 cạnh.", "Chu vi = cạnh × 4. Em thay số và tính nhé."],
+            steps: ["Cạnh = " + fmt(sq.side) + (su ? " " + su : "") + ".", "Chu vi = " + fmt(sq.side) + " × 4 = " + fmt(sq.side * 4) + (su ? " " + su : "") + "."] };
+        }
+        return null;
+      }
+      /* --- Hình tam giác --- */
+      if (/tam giác/.test(low) && !askBoth){
+        var tri = solveTriangle(low);
+        if (tri){
+          var tu = tri.unit;
+          if (askA) return { kind: "triA", topic: "Diện tích hình tam giác", answer: tri.base * tri.height / 2,
+            answerText: fmt(tri.base * tri.height / 2) + (tu ? " " + tu + "²" : ""), figure: tri.figure,
+            hints: ["Diện tích tam giác bằng đáy nhân chiều cao rồi chia cho 2.", "Em thay đáy và chiều cao đã biết vào công thức nhé."],
+            steps: ["Diện tích = đáy × chiều cao : 2 = " + fmt(tri.base) + " × " + fmt(tri.height) + " : 2 = " + fmt(tri.base * tri.height / 2) + (tu ? " " + tu + "²" : "") + "."] };
+          var triAsk = low.match(/(?:tính|tìm)\s+(?:cạnh\s*)?(đáy|chiều cao)/);
+          if (triAsk && !askP){
+            var isBase = triAsk[1] === "đáy";
+            var tVal = isBase ? tri.base : tri.height;
+            return { kind: "triSide", topic: "Tìm " + triAsk[1] + " hình tam giác", answer: tVal,
+              answerText: fmt(tVal) + (tu ? " " + tu : ""), figure: tri.figure,
+              hints: ["Từ công thức diện tích = đáy × chiều cao : 2, em suy ngược lại đại lượng cần tìm.", "Đại lượng cần tìm = diện tích × 2 : đại lượng đã biết. Em thay số nhé."],
+              steps: [(isBase ? "Đáy" : "Chiều cao") + " = diện tích × 2 : " + (isBase ? "chiều cao" : "đáy") + " = " + fmt(tVal) + (tu ? " " + tu : "") + "."] };
+          }
+        }
+        return null;
+      }
+      /* --- Hình tròn (lấy π ≈ 3,14 theo chương trình tiểu học) --- */
+      if (/hình tròn/.test(low) && !askBoth){
+        var cir = solveCircle(low);
+        if (cir){
+          var cu = cir.unit, r = cir.radius;
+          if (/tìm bán kính|tính bán kính/.test(low) && !askP && !askA){
+            if (!cir.unknown) return null;
+            return { kind: "circR", topic: "Tìm bán kính hình tròn", answer: r, answerText: fmt(r) + (cu ? " " + cu : ""), figure: cir.figure,
+              hints: ["Bán kính suy từ dữ kiện đã cho: đường kính chia 2, hoặc chu vi chia cho 2 × 3,14.", "Em áp dụng đúng quan hệ với số đã cho nhé."],
+              steps: ["Bán kính = " + fmt(r) + (cu ? " " + cu : "") + "."] };
+          }
+          if (askA) return { kind: "circA", topic: "Diện tích hình tròn", answer: Math.round(3.14 * r * r * 1000) / 1000,
+            answerText: fmt(3.14 * r * r) + (cu ? " " + cu + "²" : ""), figure: cir.figure,
+            hints: [cir.unknown ? "Trước tiên em tìm bán kính từ dữ kiện đã cho nhé." : "Diện tích hình tròn bằng 3,14 nhân bán kính nhân bán kính.", "Diện tích = 3,14 × r × r. Em thay số và tính nhé."],
+            steps: ["Bán kính r = " + fmt(r) + (cu ? " " + cu : "") + ".", "Diện tích = 3,14 × " + fmt(r) + " × " + fmt(r) + " = " + fmt(3.14 * r * r) + (cu ? " " + cu + "²" : "") + "."] };
+          if (askP) return { kind: "circP", topic: "Chu vi hình tròn", answer: Math.round(2 * 3.14 * r * 1000) / 1000,
+            answerText: fmt(2 * 3.14 * r) + (cu ? " " + cu : ""), figure: cir.figure,
+            hints: [cir.unknown ? "Trước tiên em tìm bán kính từ dữ kiện đã cho nhé." : "Chu vi hình tròn bằng đường kính nhân 3,14, hoặc 2 nhân bán kính nhân 3,14.", "Chu vi = 2 × 3,14 × r. Em thay số và tính nhé."],
+            steps: ["Bán kính r = " + fmt(r) + (cu ? " " + cu : "") + ".", "Chu vi = 2 × 3,14 × " + fmt(r) + " = " + fmt(2 * 3.14 * r) + (cu ? " " + cu : "") + "."] };
+        }
+        return null;
+      }
+      if (/chữ nhật|hình vuông|tam giác|hình tròn/.test(low)) return null;
+
+      /* --- Cộng/trừ phân số: biểu thức rõ ràng, không số lạ --- */
+      var frac = cleaned.match(/(\d+)\s*\/\s*(\d+)\s*([+\-−])\s*(\d+)\s*\/\s*(\d+)/);
       if (frac){
-        var a=+frac[1], b=+frac[2], c=+frac[3], d=+frac[4];
-        var num = a*d + c*b, den = b*d, g = gcd(num, den);
-        return { kind:"fraction", topic:"Cộng phân số", answer:num/den, answerText: fmt(num/g)+"/"+fmt(den/g),
-          hints:["Hai phân số đã cùng mẫu số chưa? Nếu chưa, em cần làm gì trước?","Quy đồng mẫu số: mẫu chung là "+(b*d)+". Nhân cả tử và mẫu của mỗi phân số để được mẫu chung đó.","Sau khi quy đồng: tử mới là "+a+"×"+d+" và "+c+"×"+b+". Em cộng hai tử, giữ nguyên mẫu rồi rút gọn."],
-          steps:["Quy đồng mẫu số: "+a+"/"+b+" = "+(a*d)+"/"+(b*d)+", "+c+"/"+d+" = "+(c*b)+"/"+(b*d)+".","Cộng hai tử số: "+(a*d)+" + "+(c*b)+" = "+num+", giữ nguyên mẫu "+den+".","Rút gọn "+num+"/"+den+" = "+fmt(num/g)+"/"+fmt(den/g)+"."] };
+        if (!allNumbersAccounted(cleaned, [[frac.index, frac.index + frac[0].length]])) return null;
+        var fa = +frac[1], fb = +frac[2], fop = frac[3], fc = +frac[4], fd = +frac[5];
+        if (fb === 0 || fd === 0) return null;
+        var fnum = fop === "+" ? fa * fd + fc * fb : fa * fd - fc * fb;
+        var fden = fb * fd, fg = gcd(fnum, fden);
+        return { kind: "fraction", topic: (fop === "+" ? "Cộng" : "Trừ") + " phân số", answer: fnum / fden,
+          answerText: fmt(fnum / fg) + "/" + fmt(fden / fg),
+          figure: (fa <= fb && fb >= 2 && fb <= 24) ? { type: "frac", n: fa, d: fb, caption: "Phân số " + fa + "/" + fb + " — tô màu " + fa + " trong " + fb + " phần bằng nhau." } : null,
+          hints: ["Hai phân số đã cùng mẫu số chưa? Nếu chưa, em cần làm gì trước?", "Quy đồng mẫu số: mẫu chung là " + fden + ". Nhân cả tử và mẫu của mỗi phân số để được mẫu chung đó."],
+          steps: ["Quy đồng mẫu số: " + fa + "/" + fb + " = " + (fa * fd) + "/" + fden + ", " + fc + "/" + fd + " = " + (fc * fb) + "/" + fden + ".",
+                  (fop === "+" ? "Cộng" : "Trừ") + " hai tử số: " + (fa * fd) + " " + (fop === "+" ? "+" : "−") + " " + (fc * fb) + " = " + fnum + ", giữ nguyên mẫu " + fden + ".",
+                  "Rút gọn " + fnum + "/" + fden + " = " + fmt(fnum / fg) + "/" + fmt(fden / fg) + "."] };
       }
-      var fx = text.match(/x\s*([+\-−*:x×])\s*(\d+(?:[.,]\d+)?)\s*=\s*(\d+(?:[.,]\d+)?)/i) || text.match(/(\d+(?:[.,]\d+)?)\s*([+\-−*×])\s*x\s*=\s*(\d+(?:[.,]\d+)?)/i);
-      if (/tìm x/i.test(text) || fx){
-        var m1 = text.match(/x\s*\+\s*(\d+(?:[.,]\d+)?)\s*=\s*(\d+(?:[.,]\d+)?)/i);
-        if (m1){ var A=+m1[1].replace(",","."), B=+m1[2].replace(",","."); return { kind:"findx", topic:"Tìm x", answer:B-A, answerText:fmt(B-A),
-          hints:["x đang bị cộng thêm "+fmt(A)+". Muốn tìm x, em làm phép tính ngược lại với phép cộng.","Phép ngược của cộng là trừ: x = "+fmt(B)+" − "+fmt(A)+". Em tính nốt nhé."],
-          steps:["x + "+fmt(A)+" = "+fmt(B),"x = "+fmt(B)+" − "+fmt(A)+" = "+fmt(B-A)+".","Thử lại: "+fmt(B-A)+" + "+fmt(A)+" = "+fmt(B)+". Đúng!"] }; }
-        var m2 = text.match(/x\s*[-−]\s*(\d+(?:[.,]\d+)?)\s*=\s*(\d+(?:[.,]\d+)?)/i);
-        if (m2){ var A2=+m2[1].replace(",","."), B2=+m2[2].replace(",","."); return { kind:"findx", topic:"Tìm x", answer:B2+A2, answerText:fmt(B2+A2),
-          hints:["x bị trừ đi "+fmt(A2)+" thì còn "+fmt(B2)+". Muốn tìm số ban đầu, em cộng ngược lại.","x = "+fmt(B2)+" + "+fmt(A2)+". Em tính nốt nhé."],
-          steps:["x − "+fmt(A2)+" = "+fmt(B2),"x = "+fmt(B2)+" + "+fmt(A2)+" = "+fmt(B2+A2)+"."] }; }
-        var m3 = text.match(/x\s*[*×x]\s*(\d+(?:[.,]\d+)?)\s*=\s*(\d+(?:[.,]\d+)?)/i);
-        if (m3){ var A3=+m3[1].replace(",","."), B3=+m3[2].replace(",","."); if (A3!==0) return { kind:"findx", topic:"Tìm x", answer:B3/A3, answerText:fmt(B3/A3),
-          hints:["x nhân với "+fmt(A3)+" được "+fmt(B3)+". Phép tính ngược của phép nhân là phép gì?","x = "+fmt(B3)+" : "+fmt(A3)+". Em tính nốt nhé."],
-          steps:["x × "+fmt(A3)+" = "+fmt(B3),"x = "+fmt(B3)+" : "+fmt(A3)+" = "+fmt(B3/A3)+"."] }; }
+      /* --- Tìm x: phương trình rõ ràng, không số lạ --- */
+      var xeq = cleaned.match(/(x\s*[+\-−*×:]\s*\d+(?:[.,]\d+)?|\d+(?:[.,]\d+)?\s*[+\-−*×:]\s*x)\s*=\s*(\d+(?:[.,]\d+)?)/i);
+      if (xeq && /tìm x|^\s*(?:tính\s*)?x\b|\bx\s*[+\-−*×:]/i.test(cleaned)){
+        if (!allNumbersAccounted(cleaned, [[xeq.index, xeq.index + xeq[0].length]])) return null;
+        var left = xeq[1].replace(/\s+/g, ""), B = toNum(xeq[2]);
+        var xm = left.match(/^x([+\-−*×:])(\d+(?:[.,]\d+)?)$/i) || left.match(/^(\d+(?:[.,]\d+)?)([+\-−*×:])x$/i);
+        if (xm){
+          var xFirst = /^x/i.test(left);
+          var A = toNum(xFirst ? xm[2] : xm[1]), xop = xFirst ? xm[1] : xm[2];
+          var xval = null, xhow = "";
+          if (xop === "+"){ xval = B - A; xhow = "x = " + fmt(B) + " − " + fmt(A); }
+          else if (xop === "-" || xop === "−"){
+            if (xFirst){ xval = B + A; xhow = "x = " + fmt(B) + " + " + fmt(A); }
+            else { xval = A - B; xhow = "x = " + fmt(A) + " − " + fmt(B); }
+          }
+          else if (xop === "*" || xop === "×"){ if (A !== 0){ xval = B / A; xhow = "x = " + fmt(B) + " : " + fmt(A); } }
+          else if (xop === ":"){
+            if (xFirst){ xval = B * A; xhow = "x = " + fmt(B) + " × " + fmt(A); }
+            else if (B !== 0){ xval = A / B; xhow = "x = " + fmt(A) + " : " + fmt(B); }
+          }
+          if (xval !== null) return { kind: "findx", topic: "Tìm x", answer: xval, answerText: fmt(xval),
+            hints: ["Muốn tìm x, em làm phép tính ngược lại với phép tính đang gắn với x.", xhow + ". Em tính nốt nhé."],
+            steps: [xeq[0].replace(/\s+/g, " "), xhow + " = " + fmt(xval) + "."] };
+        }
+        return null;
       }
-      if (/chu vi/.test(low) && /chữ nhật/.test(low) && ns.length >= 2){
-        var L=ns[0], W=ns[1];
-        return { kind:"rectP", topic:"Chu vi hình chữ nhật", answer:(L+W)*2, answerText:fmt((L+W)*2)+(u?" "+u:""),
-          hints:["Chu vi là tổng độ dài 4 cạnh xung quanh hình. Hình chữ nhật có mấy cặp cạnh bằng nhau?","Công thức: Chu vi = (chiều dài + chiều rộng) × 2. Em thay số "+fmt(L)+" và "+fmt(W)+" vào rồi tính."],
-          steps:["Chu vi = (chiều dài + chiều rộng) × 2","= ("+fmt(L)+" + "+fmt(W)+") × 2 = "+fmt(L+W)+" × 2 = "+fmt((L+W)*2)+(u?" "+u:"")+"."],
-          similar:function(){ var l2=L+3, w2=W+2; return "Một hình chữ nhật có chiều dài "+l2+(u?" "+u:" cm")+", chiều rộng "+w2+(u?" "+u:" cm")+". Tính chu vi hình chữ nhật đó."; } };
+      /* --- Trung bình cộng: danh sách số rõ ràng sau "của", không số lạ --- */
+      if (/trung bình cộng/.test(low)){
+        var avgM = cleaned.match(/trung bình cộng\s*(?:của|:)\s*([\d\s.,;và]+?)\s*(?:\?|$)/i);
+        if (!avgM) return null;
+        var listText = avgM[1].trim().replace(/\.$/, "");
+        if (!/^[\d.,;\s]+(?:và\s*[\d.,]+)?$/.test(listText)) return null;
+        var parts = listText.split(/\s*(?:,|;|và)\s*/).filter(function(s){ return s.length; });
+        var vals = [];
+        for (var ai = 0; ai < parts.length; ai++){
+          if (!/^\d+(?:[.,]\d+)?$/.test(parts[ai].trim())) return null;
+          vals.push(toNum(parts[ai].trim()));
+        }
+        if (vals.length < 2) return null;
+        if (!allNumbersAccounted(cleaned, [[avgM.index, avgM.index + avgM[0].length]])) return null;
+        var sum = vals.reduce(function(s, v){ return s + v; }, 0), avg = sum / vals.length;
+        return { kind: "avg", topic: "Trung bình cộng", answer: avg, answerText: fmt(avg),
+          hints: ["Muốn biết trung bình mỗi số \"được chia đều\" bao nhiêu, em cần biết tổng của tất cả các số trước.",
+                  "Bước 1: cộng tất cả: " + vals.map(fmt).join(" + ") + ". Bước 2: chia tổng cho " + vals.length + " (số lượng số hạng). Em tính nhé."],
+          steps: ["Tổng = " + vals.map(fmt).join(" + ") + " = " + fmt(sum) + ".",
+                  "Trung bình cộng = " + fmt(sum) + " : " + vals.length + " = " + fmt(avg) + "."],
+          similar: function(){ var b = vals.map(function(v){ return v + 2; }); return "Tính trung bình cộng của " + b.join(", ") + "."; } };
       }
-      if (/diện tích/.test(low) && /chữ nhật/.test(low) && ns.length >= 2){
-        var L2=ns[0], W2=ns[1];
-        return { kind:"rectA", topic:"Diện tích hình chữ nhật", answer:L2*W2, answerText:fmt(L2*W2)+(u?" "+u+"²":""),
-          hints:["Diện tích đo phần mặt phẳng bên trong hình. Em nhớ cách tính diện tích hình chữ nhật không?","Diện tích = chiều dài × chiều rộng. Thay số và tính nhé."],
-          steps:["Diện tích = chiều dài × chiều rộng = "+fmt(L2)+" × "+fmt(W2)+" = "+fmt(L2*W2)+(u?" "+u+"²":"")+"."],
-          similar:function(){ var l3=L2+2, w3=W2+1; return "Một hình chữ nhật có chiều dài "+l3+(u?" "+u:" cm")+", chiều rộng "+w3+(u?" "+u:" cm")+". Tính diện tích hình chữ nhật đó."; } };
-      }
-      if (/chu vi/.test(low) && /vuông/.test(low) && ns.length >= 1){
-        var S1=ns[0];
-        return { kind:"sqP", topic:"Chu vi hình vuông", answer:S1*4, answerText:fmt(S1*4)+(u?" "+u:""),
-          hints:["Hình vuông có 4 cạnh bằng nhau. Chu vi là tổng cả 4 cạnh.","Chu vi = cạnh × 4 = "+fmt(S1)+" × 4. Em tính nốt."],
-          steps:["Chu vi hình vuông = cạnh × 4 = "+fmt(S1)+" × 4 = "+fmt(S1*4)+(u?" "+u:"")+"."] };
-      }
-      if (/trung bình cộng/.test(low) && ns.length >= 2){
-        var sum = ns.reduce(function(s,v){return s+v;},0), avg = sum/ns.length;
-        return { kind:"avg", topic:"Trung bình cộng", answer:avg, answerText:fmt(avg),
-          hints:["Muốn biết trung bình mỗi số \"được chia đều\" bao nhiêu, em cần biết tổng của tất cả các số trước.","Bước 1: cộng tất cả: "+ns.map(fmt).join(" + ")+". Bước 2: chia tổng cho "+ns.length+" (số lượng số hạng). Em tính nhé."],
-          steps:["Tổng = "+ns.map(fmt).join(" + ")+" = "+fmt(sum)+".","Trung bình cộng = "+fmt(sum)+" : "+ns.length+" = "+fmt(avg)+"."],
-          similar:function(){ var b=ns.map(function(v){return v+2;}); return "Tính trung bình cộng của "+b.join(", ")+"."; } };
-      }
-      var pc = text.match(/(\d+(?:[.,]\d+)?)\s*%\s*của\s*(\d+(?:[.,]\d+)?)/);
+      /* --- Phần trăm của một số: rõ ràng, không số lạ --- */
+      var pc = cleaned.match(/(\d+(?:[.,]\d+)?)\s*%\s*của\s*(\d+(?:[.,]\d+)?)/);
       if (pc){
-        var P=+pc[1].replace(",","."), N=+pc[2].replace(",","."), ans=N*P/100;
-        return { kind:"percent", topic:"Tỉ số phần trăm", answer:ans, answerText:fmt(ans),
-          hints:[fmt(P)+"% nghĩa là lấy "+fmt(P)+" phần trong 100 phần của "+fmt(N)+".","Cách tính: "+fmt(N)+" × "+fmt(P)+" : 100. Em thực hiện phép tính."],
-          steps:[fmt(P)+"% của "+fmt(N)+" = "+fmt(N)+" × "+fmt(P)+" : 100 = "+fmt(ans)+"."] };
+        if (!allNumbersAccounted(cleaned, [[pc.index, pc.index + pc[0].length]])) return null;
+        var P = toNum(pc[1]), N = toNum(pc[2]), pans = N * P / 100;
+        return { kind: "percent", topic: "Tỉ số phần trăm", answer: pans, answerText: fmt(pans),
+          hints: [fmt(P) + "% nghĩa là lấy " + fmt(P) + " phần trong 100 phần của " + fmt(N) + ".",
+                  "Cách tính: " + fmt(N) + " × " + fmt(P) + " : 100. Em thực hiện phép tính."],
+          steps: [fmt(P) + "% của " + fmt(N) + " = " + fmt(N) + " × " + fmt(P) + " : 100 = " + fmt(pans) + "."] };
       }
-      var expr = text.match(/^\s*(?:tính|tính giá trị biểu thức)[:\s]*([0-9+\-−*×:()\/.\s]+)$/i);
-      if (expr){
-        var val = evalExpr(expr[1]);
-        if (val !== null) return { kind:"expr", topic:"Tính biểu thức", answer:val, answerText:fmt(val),
-          hints:["Nhớ thứ tự: trong ngoặc trước, nhân chia trước cộng trừ sau.","Em tính từng cụm nhân/chia trước, rồi mới cộng/trừ từ trái sang phải."],
-          steps:["Thực hiện theo thứ tự: ngoặc → nhân, chia → cộng, trừ.","Kết quả: "+expr[1].trim()+" = "+fmt(val)+"."] };
-      }
-      /* Phép tính trần kiểu "2 + 6" (học sinh lớp 1–3 thường chỉ gõ như vậy) cũng là một bài toán có đáp án rõ ràng.
-         Học sinh lớp nhỏ còn hay viết kèm chữ: "2 + 6 bằng mấy", "tính 2 + 6", "tính 2 + 6 bằng mấy" —
-         nên phải bóc lớp chữ thừa ở đầu/cuối trước, và nếu vẫn không khớp thì tìm phép + / − ở bất kỳ vị trí nào trong câu. */
-      var trimmedQ = text.trim().replace(/\s*=\s*\?\s*$/, "").replace(/\s*=\s*$/, "");
+      /* --- Biểu thức trần / phép tính đơn: chỉ khi toàn câu là phép tính --- */
+      var trimmedQ = cleaned.trim().replace(/\s*=\s*\?\s*$/, "").replace(/\s*=\s*$/, "");
       var cleanedQ = trimmedQ
         .replace(/^\s*(?:tính|hãy tính|tính giúp em|cho em hỏi|em hỏi)[:\s]+/i, "")
         .replace(/\s*(?:bằng mấy|bằng bao nhiêu|là mấy|là bao nhiêu)\s*(?:ạ|nhỉ|hả)?\s*\??\s*$/i, "")
         .replace(/\s*bằng\s*\??\s*$/, "")
         .replace(/\?\s*$/, "").trim();
-      var simple = cleanedQ.match(/^(\d+(?:[.,]\d+)?)\s*([+\-−*×:])\s*(\d+(?:[.,]\d+)?)$/) || trimmedQ.match(/^(\d+(?:[.,]\d+)?)\s*([+\-−*×:])\s*(\d+(?:[.,]\d+)?)$/);
-      if (!simple){
-        var embQ = text.match(/(\d+(?:[.,]\d+)?)\s*([+\-−])\s*(\d+(?:[.,]\d+)?)/);
-        if (embQ && ((state.grade && state.grade <= 3) || /bằng|tính/i.test(text) || text.trim().length <= 24)){
-          simple = [embQ[0], embQ[1], embQ[2], embQ[3]];
-        }
-      }
+      var simple = cleanedQ.match(/^(\d+(?:[.,]\d+)?)\s*([+\-−*×:])\s*(\d+(?:[.,]\d+)?)$/);
       if (simple){
-        var sa = +simple[1].replace(",", "."), sop = simple[2], sb = +simple[3].replace(",", ".");
+        var sa = toNum(simple[1]), sop = simple[2], sb = toNum(simple[3]);
         var sval = null;
         if (sop === "+") sval = sa + sb;
         else if (sop === "-" || sop === "−") sval = sa - sb;
         else if (sop === "*" || sop === "×") sval = sa * sb;
-        else if ((sop === ":" || sop === "/") && sb !== 0) sval = sa / sb;
+        else if (sop === ":" && sb !== 0) sval = sa / sb;
         if (sval !== null){
           sval = Math.round(sval * 1000) / 1000;
           var opSym = (sop === "−") ? "-" : sop;
@@ -1283,27 +1775,43 @@
             var big = Math.max(sa, sb), small = Math.min(sa, sb);
             var countSeq = [];
             for (var ci = 1; ci <= small && ci <= 10; ci++) countSeq.push(fmt(big + ci));
-            sHints = ["Em giữ số to hơn là " + fmt(big) + " trong đầu, rồi đếm thêm " + fmt(small) + " số nữa nhé.", "Đếm tiếp từ " + fmt(big) + ": " + countSeq.join(", ") + (small > 10 ? ", …" : "") + ". Số cuối cùng em đếm được chính là kết quả — em nộp con số đó vào ô bài làm nhé."];
-            sSteps = [exprText + " = " + fmt(sval) + ".", "Cách đếm: giữ " + fmt(big) + " trong đầu, đếm thêm " + fmt(small) + " bước: " + countSeq.join(", ") + "."];
+            sHints = ["Em giữ số to hơn là " + fmt(big) + " trong đầu, rồi đếm thêm " + fmt(small) + " số nữa nhé.",
+                      "Đếm tiếp từ " + fmt(big) + ": " + countSeq.join(", ") + (small > 10 ? ", …" : "") + ". Số cuối cùng em đếm được chính là kết quả — em nộp con số đó vào ô bài làm nhé."];
+            sSteps = [exprText + " = " + fmt(sval) + ".",
+                      "Cách đếm: giữ " + fmt(big) + " trong đầu, đếm thêm " + fmt(small) + " bước: " + countSeq.join(", ") + "."];
           } else if (sop === "-" || sop === "−"){
-            sHints = ["Phép trừ là lấy bớt đi: em có " + fmt(sa) + ", bỏ bớt " + fmt(sb) + " thì còn lại bao nhiêu?", "Em đếm lùi từ " + fmt(sa) + " đi " + fmt(sb) + " bước, hoặc đếm từ " + fmt(sb) + " lên tới " + fmt(sa) + " xem cách nhau mấy bước nhé."];
+            sHints = ["Phép trừ là lấy bớt đi: em có " + fmt(sa) + ", bỏ bớt " + fmt(sb) + " thì còn lại bao nhiêu?",
+                      "Em đếm lùi từ " + fmt(sa) + " đi " + fmt(sb) + " bước, hoặc đếm từ " + fmt(sb) + " lên tới " + fmt(sa) + " xem cách nhau mấy bước nhé."];
             sSteps = [exprText + " = " + fmt(sval) + "."];
           } else if (sop === "*" || sop === "×"){
-            sHints = ["Phép nhân là cộng lặp lại: " + fmt(sa) + " × " + fmt(sb) + " nghĩa là cộng số " + fmt(sa) + " với nhau " + fmt(sb) + " lần.", "Em cộng dần: " + fmt(sa) + (sb >= 2 ? " + " + fmt(sa) : "") + (sb >= 3 ? " + " + fmt(sa) : "") + (sb > 3 ? " + …" : "") + " đủ " + fmt(sb) + " lần nhé."];
+            sHints = ["Phép nhân là cộng lặp lại: " + fmt(sa) + " × " + fmt(sb) + " nghĩa là cộng số " + fmt(sa) + " với nhau " + fmt(sb) + " lần.",
+                      "Em cộng dần đủ " + fmt(sb) + " lần nhé."];
             sSteps = [exprText + " = " + fmt(sval) + "."];
           } else {
-            sHints = ["Phép chia là chia đều: em chia " + fmt(sa) + " thành " + fmt(sb) + " phần bằng nhau, mỗi phần được bao nhiêu?", "Em thử nhân ngược lại: số nào nhân với " + fmt(sb) + " thì bằng " + fmt(sa) + "?"];
+            sHints = ["Phép chia là chia đều: em chia " + fmt(sa) + " thành " + fmt(sb) + " phần bằng nhau, mỗi phần được bao nhiêu?",
+                      "Em thử nhân ngược lại: số nào nhân với " + fmt(sb) + " thì bằng " + fmt(sa) + "?"];
             sSteps = [exprText + " = " + fmt(sval) + "."];
           }
-          return { kind:"expr", topic:"Tính biểu thức", answer:sval, answerText:fmt(sval), hints:sHints, steps:sSteps };
+          var demFig = null;
+          if ((sop === "+" || sop === "-" || sop === "−") &&
+              Number.isInteger(sa) && Number.isInteger(sb) &&
+              sa >= 0 && sa <= 50 && sb >= 1 && sb <= 12 &&
+              (sop === "+" ? sa + sb <= 60 : sa >= sb)){
+            demFig = { type: "dem", a: sa, op: sop === "+" ? "+" : "-", b: sb };
+          }
+          return { kind: "expr", topic: "Tính biểu thức", answer: sval, answerText: fmt(sval),
+                   hints: sHints, steps: sSteps, figure: demFig,
+                   simpleA: sa, simpleOp: opSym, simpleB: sb };
         }
       }
-      var bare = trimmedQ.match(/^([0-9+\-−*×:()\/.\s]+)$/);
-      if (bare && /[+\-−*×:\/]/.test(bare[1]) && ns.length >= 2){
-        var bval = evalExpr(bare[1]);
-        if (bval !== null) return { kind:"expr", topic:"Tính biểu thức", answer:bval, answerText:fmt(bval),
-          hints:["Nhớ thứ tự: trong ngoặc trước, nhân chia trước cộng trừ sau.","Em tính từng cụm nhân/chia trước, rồi mới cộng/trừ từ trái sang phải."],
-          steps:["Thực hiện theo thứ tự: ngoặc → nhân, chia → cộng, trừ.","Kết quả: "+bare[1].trim()+" = "+fmt(bval)+"."] };
+      var exprM = cleanedQ.match(/^(?:tính giá trị biểu thức[:\s]*)?([0-9+\-−*×:()\/.\s]+)$/i);
+      if (exprM && /[+\-−*×:\/]/.test(exprM[1]) && numTokens(exprM[1]).length >= 2){
+        var evalVal = evalExpr(exprM[1]);
+        if (evalVal !== null) return { kind: "expr", topic: "Tính biểu thức", answer: evalVal, answerText: fmt(evalVal),
+          hints: ["Nhớ thứ tự: trong ngoặc trước, nhân chia trước cộng trừ sau.",
+                  "Em tính từng cụm nhân/chia trước, rồi mới cộng/trừ từ trái sang phải."],
+          steps: ["Thực hiện theo thứ tự: ngoặc → nhân, chia → cộng, trừ.",
+                  "Kết quả: " + exprM[1].trim() + " = " + fmt(evalVal) + "."] };
       }
       return null;
     }
@@ -1517,55 +2025,82 @@
       var raw = String(text == null ? "" : text);
       var fig = null;
       var m = raw.match(/\[HINH:([a-z\-]+):([^\]]*)\]/i);
-      if (m) fig = parseFigureTag(m[1].toLowerCase(), m[2].trim());
+      if (m) fig = validateFigureTag(parseFigureTag(m[1].toLowerCase(), m[2].trim()), (typeof session !== "undefined") ? session : null);
       return { text: stripFigureTags(raw), fig: fig };
     }
-    /* Nhận diện phép cộng/trừ nhỏ ở BẤT KỲ vị trí nào trong câu hỏi của học sinh —
-       "2 + 6 bằng mấy", "2+6", "tính 2 + 6", "tính 2 + 6 bằng mấy" đều nhận được.
-       Bản cũ neo phép tính ở đầu/cuối câu nên hễ học sinh viết kèm "bằng mấy"
-       là không ra hình nữa. Giới hạn giữ nguyên cho trục số đếm: số hạng thứ hai
-       1–12 bước nhảy, số đầu ≤ 50, phép trừ không âm. */
+    /* Hình đếm CHỈ lấy từ phép tính đơn đã phân tích chắc chắn (toàn câu là
+       phép tính), không quét số + / − bất kỳ trong câu văn, ngày tháng hay
+       số thứ tự. Câu chứa phép tính lẫn trong ngữ cảnh khác thì để AI gắn
+       thẻ hình sau khi đã kiểm chứng số với đề. */
     function detectDemFromText(text){
-      if (!text) return null;
-      var re = /(\d{1,2})\s*([+\-−])\s*(\d{1,2})(?!\d)/g, m;
-      while ((m = re.exec(String(text))) !== null){
-        var a = +m[1], b = +m[3], op = m[2] === "+" ? "+" : "-";
-        if (b < 1 || b > 12 || a > 50) continue;
-        if (op === "-" && a < b) continue;
-        if (op === "+" && a + b > 60) continue;
-        return { type: "dem", a: a, op: op, b: b };
-      }
-      return null;
+      var p = parseProblem(text || "");
+      return (p && p.figure && p.figure.type === "dem") ? p.figure : null;
     }
     /* Tự suy hình từ bài toán đang học khi gia sư không gắn thẻ hình.
-       Không phụ thuộc thẻ [HINH:...] của AI: trang tự đọc chính câu hỏi của
-       học sinh. Thứ tự ưu tiên giữ nguyên — hình chữ nhật / hình vuông / phân số
-       xét trước, rồi mới tới hình đếm cho phép cộng/trừ nhỏ (lớp 1–3 luôn có hình). */
+       Chỉ vẽ khi dữ kiện kê khai chắc chắn 100% (xem parseProblem /
+       solveRectDims...). Mơ hồ hoặc thiếu dữ kiện: trả null, không vẽ đoán. */
     function autoFigureFor(sess){
       if (!sess) return null;
-      var p = sess.parsed, text = sess.text || "", ns, m;
-      if (p){
-        if (p.kind === "rectP" || p.kind === "rectA"){
-          ns = numsIn(text);
-          if (ns.length >= 2 && ns[0] > 0 && ns[0] <= 500 && ns[1] > 0 && ns[1] <= 500) return { type: "rect", a: ns[0], b: ns[1] };
-        }
-        if (p.kind === "sqP"){
-          ns = numsIn(text);
-          if (ns.length >= 1 && ns[0] > 0 && ns[0] <= 500) return { type: "square", a: ns[0] };
-        }
-        if (p.kind === "fraction"){
-          m = text.match(/(\d{1,2})\s*\/\s*(\d{1,2})/);
-          if (m && +m[2] >= 2 && +m[2] <= 24 && +m[1] <= +m[2]) return { type: "frac", n: +m[1], d: +m[2] };
-        }
+      var p = sess.parsed, text = sess.text || "";
+      if (p && p.figure) return p.figure;
+      if (p) return null; /* đã phân tích chắc nhưng dạng bài không cần hình tự vẽ */
+      var low = cleanProblemText(text).toLowerCase();
+      if (/chữ nhật/.test(low)){
+        var dims = solveRectDims(low);
+        return dims ? rectFigureSpec(dims) : null;
       }
-      if (/chữ nhật/.test(text.toLowerCase())){
-        ns = numsIn(text);
-        if (ns.length >= 2 && ns[0] > 0 && ns[0] <= 500 && ns[1] > 0 && ns[1] <= 500) return { type: "rect", a: ns[0], b: ns[1] };
+      if (/vuông/.test(low)){
+        var sq = solveSquare(low);
+        return sq ? sq.figure : null;
       }
-      /* Phép cộng/trừ nhỏ: tìm trong toàn bộ câu hỏi, kể cả khi parsed không
-         nhận ra (câu có chữ kèm theo) và kể cả khi AI không gắn thẻ hình. */
-      var dem = detectDemFromText(text);
-      if (dem) return dem;
+      if (/tam giác/.test(low)){
+        var tri = solveTriangle(low);
+        return tri ? tri.figure : null;
+      }
+      if (/hình tròn/.test(low)){
+        var cir = solveCircle(low);
+        return cir ? cir.figure : null;
+      }
+      return detectDemFromText(text);
+    }
+    /* Kiểm chứng thẻ hình của AI với đề bài: mọi số trên hình phải là số đo
+       đã xuất hiện rõ trong đề (hoặc trùng hình đã phân tích chắc chắn).
+       Thẻ ghi số tự tính (lộ đáp án trung gian) hoặc số không có trong đề
+       thì bị loại, trang tự vẽ hình đúng với dấu "?" thay thế. */
+    function validateFigureTag(fig, sess){
+      if (!fig) return null;
+      if (!sess || !sess.text) return fig;
+      var p = sess.parsed;
+      if (p && p.figure){
+        var pf = p.figure;
+        if (fig.type !== pf.type) return null;
+        var keys = ["a", "b", "n", "d"];
+        for (var i = 0; i < keys.length; i++){
+          var k = keys[i];
+          if (pf[k] !== undefined && fig[k] !== undefined && !nearEq(fig[k], pf[k])) return null;
+        }
+        if (pf.type === "dem" && fig.op !== pf.op) return null;
+        return pf; /* dùng bản đã phân tích: nhãn "?" và chú thích đúng */
+      }
+      var toks = numTokens(cleanProblemText(sess.text)).map(function(t){ return t.value; });
+      function inText(v){ return toks.some(function(t){ return nearEq(t, v); }); }
+      if (fig.type === "dem"){
+        var dem = detectDemFromText(sess.text);
+        return (dem && dem.a === fig.a && dem.b === fig.b && dem.op === fig.op) ? dem : null;
+      }
+      if (fig.type === "rect" || fig.type === "tam"){
+        return (inText(fig.a) && inText(fig.b)) ? fig : null;
+      }
+      if (fig.type === "square" || fig.type === "circle"){
+        return inText(fig.a) ? fig : null;
+      }
+      if (fig.type === "frac"){
+        var fm = cleanProblemText(sess.text).match(/(\d+)\s*\/\s*(\d+)/);
+        return (fm && +fm[1] === fig.n && +fm[2] === fig.d) ? fig : null;
+      }
+      if (fig.type === "clock"){
+        return inText(fig.h) && (fig.m === 0 || inText(fig.m)) ? fig : null;
+      }
       return null;
     }
     function svgDem(spec){
@@ -1597,16 +2132,16 @@
       var x = Math.round((300 - w) / 2), y = 34;
       var s = '<svg viewBox="0 0 300 ' + (y + h + 16) + '" role="img" aria-label="Hình chữ nhật">';
       s += '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="3" class="fig-fill"/>';
-      s += '<text x="' + (x + Math.round(w / 2)) + '" y="' + (y - 10) + '" class="fig-dim">' + fmt(spec.a) + '</text>';
-      s += '<text transform="rotate(-90 ' + (x - 12) + ' ' + (y + Math.round(h / 2)) + ')" x="' + (x - 12) + '" y="' + (y + Math.round(h / 2)) + '" class="fig-dim">' + fmt(spec.b) + '</text>';
+      s += '<text x="' + (x + Math.round(w / 2)) + '" y="' + (y - 10) + '" class="fig-dim">' + (spec.aLabel || fmt(spec.a)) + '</text>';
+      s += '<text transform="rotate(-90 ' + (x - 12) + ' ' + (y + Math.round(h / 2)) + ')" x="' + (x - 12) + '" y="' + (y + Math.round(h / 2)) + '" class="fig-dim">' + (spec.bLabel || fmt(spec.b)) + '</text>';
       return s + "</svg>";
     }
     function svgSquare(spec){
       var x = 85, y = 34, side = 130;
       var s = '<svg viewBox="0 0 300 ' + (y + side + 16) + '" role="img" aria-label="Hình vuông">';
       s += '<rect x="' + x + '" y="' + y + '" width="' + side + '" height="' + side + '" rx="3" class="fig-fill"/>';
-      s += '<text x="' + (x + side / 2) + '" y="' + (y - 10) + '" class="fig-dim">' + fmt(spec.a) + '</text>';
-      s += '<text transform="rotate(-90 ' + (x - 12) + ' ' + (y + side / 2) + ')" x="' + (x - 12) + '" y="' + (y + side / 2) + '" class="fig-dim">' + fmt(spec.a) + '</text>';
+      s += '<text x="' + (x + side / 2) + '" y="' + (y - 10) + '" class="fig-dim">' + (spec.aLabel || fmt(spec.a)) + '</text>';
+      s += '<text transform="rotate(-90 ' + (x - 12) + ' ' + (y + side / 2) + ')" x="' + (x - 12) + '" y="' + (y + side / 2) + '" class="fig-dim">' + (spec.aLabel || fmt(spec.a)) + '</text>';
       return s + "</svg>";
     }
     function svgTam(spec){
@@ -1617,8 +2152,8 @@
       s += '<path d="M' + apexX + ',' + yTop + ' L' + (x0 + bw) + ',' + yBase + ' L' + x0 + ',' + yBase + ' Z" class="fig-fill"/>';
       s += '<line x1="' + apexX + '" y1="' + yTop + '" x2="' + apexX + '" y2="' + yBase + '" class="fig-dash"/>';
       s += '<path d="M' + apexX + ',' + (yBase - 10) + ' h10 v10" class="fig-dash"/>';
-      s += '<text x="' + (apexX + 9) + '" y="' + (yTop + Math.round(hh / 2) + 4) + '" class="fig-dim" style="text-anchor:start">' + fmt(spec.b) + '</text>';
-      s += '<text x="' + (x0 + Math.round(bw / 2)) + '" y="' + (yBase + 21) + '" class="fig-dim">' + fmt(spec.a) + '</text>';
+      s += '<text x="' + (apexX + 9) + '" y="' + (yTop + Math.round(hh / 2) + 4) + '" class="fig-dim" style="text-anchor:start">' + (spec.bLabel || fmt(spec.b)) + '</text>';
+      s += '<text x="' + (x0 + Math.round(bw / 2)) + '" y="' + (yBase + 21) + '" class="fig-dim">' + (spec.aLabel || fmt(spec.a)) + '</text>';
       return s + "</svg>";
     }
     function svgCircle(spec){
@@ -1627,7 +2162,7 @@
       s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" class="fig-fill"/>';
       s += '<line x1="' + cx + '" y1="' + cy + '" x2="' + (cx + r) + '" y2="' + cy + '" class="fig-dash"/>';
       s += '<circle cx="' + cx + '" cy="' + cy + '" r="4.5" class="fig-center"/>';
-      s += '<text x="' + (cx + Math.round(r / 2)) + '" y="' + (cy - 9) + '" class="fig-dim">r = ' + fmt(spec.a) + '</text>';
+      s += '<text x="' + (cx + Math.round(r / 2)) + '" y="' + (cy - 9) + '" class="fig-dim">r = ' + (spec.aLabel || fmt(spec.a)) + '</text>';
       return s + "</svg>";
     }
     function svgFrac(spec){
@@ -1664,11 +2199,11 @@
           ? "Đếm thêm: giữ số " + spec.a + " trong đầu, rồi đếm tiếp từng bước nhảy — điểm cuối ghi dấu ? chính là đáp án em cần tìm."
           : "Đếm lùi: giữ số " + spec.a + " trong đầu, rồi đếm lùi từng bước nhảy — điểm cuối ghi dấu ? chính là đáp án em cần tìm.";
       }
-      else if (spec.type === "rect"){ svg = svgRect(spec); cap = "Hình chữ nhật — chiều dài " + fmt(spec.a) + ", chiều rộng " + fmt(spec.b) + "."; }
-      else if (spec.type === "square"){ svg = svgSquare(spec); cap = "Hình vuông — cạnh " + fmt(spec.a) + ", cả bốn cạnh bằng nhau."; }
-      else if (spec.type === "tam"){ svg = svgTam(spec); cap = "Hình tam giác — đáy " + fmt(spec.a) + ", chiều cao " + fmt(spec.b) + "."; }
-      else if (spec.type === "circle"){ svg = svgCircle(spec); cap = "Hình tròn — bán kính r = " + fmt(spec.a) + "."; }
-      else if (spec.type === "frac"){ svg = svgFrac(spec); cap = "Phân số " + spec.n + "/" + spec.d + " — tô màu " + spec.n + " trong " + spec.d + " phần bằng nhau."; }
+      else if (spec.type === "rect"){ svg = svgRect(spec); cap = spec.caption || ("Hình chữ nhật — chiều dài " + fmt(spec.a) + ", chiều rộng " + fmt(spec.b) + "."); }
+      else if (spec.type === "square"){ svg = svgSquare(spec); cap = spec.caption || ("Hình vuông — cạnh " + fmt(spec.a) + ", cả bốn cạnh bằng nhau."); }
+      else if (spec.type === "tam"){ svg = svgTam(spec); cap = spec.caption || ("Hình tam giác — đáy " + fmt(spec.a) + ", chiều cao " + fmt(spec.b) + "."); }
+      else if (spec.type === "circle"){ svg = svgCircle(spec); cap = spec.caption || ("Hình tròn — bán kính r = " + fmt(spec.a) + "."); }
+      else if (spec.type === "frac"){ svg = svgFrac(spec); cap = spec.caption || ("Phân số " + spec.n + "/" + spec.d + " — tô màu " + spec.n + " trong " + spec.d + " phần bằng nhau."); }
       else if (spec.type === "clock"){ svg = svgClock(spec); cap = "Đồng hồ chỉ " + spec.h + " giờ" + (spec.m ? " " + spec.m + " phút" : " đúng") + " — kim ngắn chỉ giờ, kim dài chỉ phút."; }
       if (!svg) return null;
       var fig = document.createElement("figure");
@@ -1917,9 +2452,10 @@
         }
       }
       if (p.kind === "rectP" && session && session.text){
-        var rns = numsIn(session.text);
-        if (rns.length >= 2 && got !== null && got !== undefined && Math.abs(got - rns[0] * rns[1]) < 0.011){
-          return " Gợi ý sửa: số em vừa tính là chiều dài × chiều rộng — đó là diện tích, chưa phải chu vi đâu. Chu vi là cộng độ dài các cạnh xung quanh: (" + fmt(rns[0]) + " + " + fmt(rns[1]) + ") × 2. Em thử tính lại theo cách này nhé.";
+        var rdims = p.rectDims || rectDims(session.text);
+        var rL = rdims ? rdims.L : null, rW = rdims ? rdims.W : null;
+        if (rL !== null && got !== null && got !== undefined && Math.abs(got - rL * rW) < 0.011){
+          return " Gợi ý sửa: số em vừa tính là chiều dài × chiều rộng — đó là diện tích, chưa phải chu vi đâu. Chu vi là cộng độ dài các cạnh xung quanh: (" + fmt(rL) + " + " + fmt(rW) + ") × 2. Em thử tính lại theo cách này nhé.";
         }
       }
       if (p.hints && session.hintIdx < p.hints.length) return " Gợi ý sửa: " + p.hints[session.hintIdx];
